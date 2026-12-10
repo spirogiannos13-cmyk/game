@@ -91,3 +91,12 @@ offset_bottom = 154.0
 theme_override_colors/font_color = Color(0.35, 0.92, 0.82, 1)
 theme_override_font_sizes/font_size = 20
 text = "STAMINA   100 / 100"
+
+[node name="ItemLabel" type="Label" parent="CombatHud"]
+offset_left = 28.0
+offset_top = 158.0
+offset_right = 520.0
+offset_bottom = 184.0
+theme_override_colors/font_color = Color(0.94, 0.78, 0.48, 1)
+theme_override_font_sizes/font_size = 17
+text = "ITEMS  0"
