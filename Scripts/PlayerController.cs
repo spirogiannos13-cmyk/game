@@ -250,6 +250,11 @@ public partial class PlayerController : CharacterBody2D
         UpdateAmmoLabel();
     }
 
+    private void UpdateStaminaLabel()
+    {
+        _staminaLabel.Text = $"STAMINA   {Mathf.CeilToInt(_stamina):000} / {Mathf.CeilToInt(MaxStamina):000}";
+    }
+
     private void UpdateHealthLabel()
     {
         _healthLabel.Text = $"HEALTH   {Mathf.CeilToInt(_health):000} / {Mathf.CeilToInt(MaxHealth):000}";
