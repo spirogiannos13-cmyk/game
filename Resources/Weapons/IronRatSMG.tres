@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="WeaponDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Scripts/WeaponDefinition.cs" id="1_weapon"]
+
+[resource]
+script = ExtResource("1_weapon")
+WeaponId = "iron_rat_smg"
+DisplayName = "Iron Rat SMG"
+ModelName = "Iron Rat Heavy Receiver"
+Archetype = 1
+Rarity = 3
+Description = "A rugged, overbuilt submachine gun with a reinforced receiver and heavy foregrip. Hits harder and staggers targets, but handles slowly."
+Damage = 24.0
+FireInterval = 0.16
+MagazineSize = 24
+ReloadDuration = 2.0
+StartingReserveAmmo = 72
+SpreadDegrees = 4.0
+StaggerPower = 1.8
+CloseRangeDamageMultiplier = 1.25
+ModelSilhouette = PackedVector2Array(-15, -5, -5, -5, -5, -8, 14, -8, 17, -5, 33, -5, 35, -2, 35, 3, 30, 5, 15, 5, 12, 8, 5, 8, 2, 5, -8, 5, -8, 8, -15, 8)
+ModelColor = Color(0.29, 0.27, 0.23, 1)
+ModelScale = 1.0
