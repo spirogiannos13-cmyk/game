@@ -33,7 +33,7 @@ public partial class PlayerController : CharacterBody2D
     private Label _levelLabel = null!;
     private Label _experienceLabel = null!;
     private readonly Dictionary<string, int> _inventoryItems = new();
-    private Node2D? _nearbyInteractable;
+    private Node2D _nearbyInteractable = null!;
     private float _health;
     private float _shield;
     private int _level = 1;
@@ -42,9 +42,9 @@ public partial class PlayerController : CharacterBody2D
     private float _levelUpNoticeTimer;
     private int _pendingUpgradeSelections;
     private bool _isUpgradeSelectionActive;
-    private Control? _upgradeOverlay;
-    private Label? _upgradeTitleLabel;
-    private VBoxContainer? _upgradeOptionsContainer;
+    private Control _upgradeOverlay = null!;
+    private Label _upgradeTitleLabel = null!;
+    private VBoxContainer _upgradeOptionsContainer = null!;
     private readonly RandomNumberGenerator _upgradeRandom = new();
     private float _stamina;
     private float _staminaRecoveryTimer;
@@ -56,7 +56,7 @@ public partial class PlayerController : CharacterBody2D
     private ulong _nextShotTime;
     private readonly List<WeaponDefinition> _weaponLoadout = new();
     private readonly Dictionary<string, Vector2I> _weaponAmmo = new();
-    private WeaponDefinition? _equippedWeapon;
+    private WeaponDefinition _equippedWeapon = null!;
     private int _equippedWeaponIndex;
 
     public override void _Ready()
@@ -557,7 +557,7 @@ public partial class PlayerController : CharacterBody2D
 
         foreach (string path in paths)
         {
-            WeaponDefinition? definition = ResourceLoader.Load<WeaponDefinition>(path);
+            WeaponDefinition definition = ResourceLoader.Load<WeaponDefinition>(path);
             if (definition == null)
             {
                 GD.PushError($"Unable to load weapon definition: {path}");
@@ -583,9 +583,7 @@ public partial class PlayerController : CharacterBody2D
         ShotInterval = _equippedWeapon.FireInterval;
         ReloadDuration = _equippedWeapon.ReloadDuration;
 
-        Vector2[] silhouette = new Vector2[_equippedWeapon.ModelSilhouette.Count];
-        for (int i = 0; i < silhouette.Length; i++)
-            silhouette[i] = _equippedWeapon.ModelSilhouette[i];
+        Vector2[] silhouette = GetWeaponSilhouette(_equippedWeapon.ModelShape);
         if (silhouette.Length >= 3)
             _weaponVisual.Polygon = silhouette;
         _weaponVisual.Color = _equippedWeapon.ModelColor;
@@ -593,6 +591,37 @@ public partial class PlayerController : CharacterBody2D
         _nextShotTime = 0;
         UpdateWeaponLabel();
         UpdateAmmoLabel();
+    }
+
+    private static Vector2[] GetWeaponSilhouette(WeaponModelShape shape)
+    {
+        return shape switch
+        {
+            WeaponModelShape.ViperSmg => new Vector2[]
+            {
+                new(-12, -3), new(-4, -3), new(-4, -6), new(8, -6), new(10, -3),
+                new(29, -3), new(29, 0), new(21, 0), new(21, 3), new(12, 3),
+                new(12, 6), new(7, 6), new(7, 3), new(-3, 3), new(-3, 7),
+                new(-9, 7), new(-9, 3), new(-12, 3)
+            },
+            WeaponModelShape.BreacherShotgun => new Vector2[]
+            {
+                new(-17, -4), new(-5, -4), new(-5, -6), new(37, -6), new(39, -3),
+                new(39, 3), new(36, 4), new(9, 4), new(9, 7), new(3, 7),
+                new(3, 4), new(-12, 4), new(-12, 7), new(-17, 7)
+            },
+            WeaponModelShape.IronRatSmg => new Vector2[]
+            {
+                new(-15, -5), new(-5, -5), new(-5, -8), new(14, -8), new(17, -5),
+                new(33, -5), new(35, -2), new(35, 3), new(30, 5), new(15, 5),
+                new(12, 8), new(5, 8), new(2, 5), new(-8, 5), new(-8, 8), new(-15, 8)
+            },
+            _ => new Vector2[]
+            {
+                new(3, -2), new(8, -2), new(8, -4), new(23, -4), new(25, -2),
+                new(25, 2), new(8, 2), new(7, 7), new(2, 7)
+            }
+        };
     }
 
     private void FireEquippedWeapon()
