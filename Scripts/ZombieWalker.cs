@@ -7,8 +7,8 @@ public partial class ZombieWalker : CharacterBody2D
     private const int GridWidth = 60;
     private const int GridHeight = 40;
     private static readonly Vector2 GridOrigin = new(-1200.0f, -800.0f);
-    private static AStarGrid2D? _navigationGrid;
-    private static bool _navigationGridReady;
+    private AStarGrid2D? _navigationGrid;
+    private bool _navigationGridReady;
 
     [Export] public float MaxHealth { get; set; } = 100.0f;
     [Export] public float MoveSpeed { get; set; } = 72.0f;
@@ -152,7 +152,6 @@ public partial class ZombieWalker : CharacterBody2D
         if (_navigationGridReady)
             return;
 
-        _navigationGridReady = true;
         AStarGrid2D grid = new()
         {
             Region = new Rect2I(0, 0, GridWidth, GridHeight),
@@ -167,7 +166,8 @@ public partial class ZombieWalker : CharacterBody2D
         {
             Shape = clearanceShape,
             CollisionMask = 1,
-            CollideWithAreas = false
+            CollideWithAreas = false,
+            Exclude = new Godot.Collections.Array<Rid> { _player.GetRid() }
         };
 
         // Build once from the static world collision on layer 1.
@@ -185,9 +185,10 @@ public partial class ZombieWalker : CharacterBody2D
         }
 
         _navigationGrid = grid;
+        _navigationGridReady = true;
     }
 
-    private static Vector2[] BuildPath(Vector2 from, Vector2 to)
+    private Vector2[] BuildPath(Vector2 from, Vector2 to)
     {
         if (_navigationGrid == null)
             return System.Array.Empty<Vector2>();
@@ -201,7 +202,7 @@ public partial class ZombieWalker : CharacterBody2D
         return _navigationGrid.GetPointPath(startCell, goalCell);
     }
 
-    private static Vector2I FindNearestWalkableCell(Vector2I origin)
+    private Vector2I FindNearestWalkableCell(Vector2I origin)
     {
         if (_navigationGrid == null)
             return new Vector2I(-1, -1);
@@ -209,23 +210,28 @@ public partial class ZombieWalker : CharacterBody2D
         if (_navigationGrid.IsInBoundsv(origin) && !_navigationGrid.IsPointSolid(origin))
             return origin;
 
-        for (int radius = 1; radius <= 4; radius++)
-        {
-            for (int y = -radius; y <= radius; y++)
-            {
-                for (int x = -radius; x <= radius; x++)
-                {
-                    if (Mathf.Abs(x) != radius && Mathf.Abs(y) != radius)
-                        continue;
+        Vector2I bestCell = new(-1, -1);
+        int bestDistanceSquared = int.MaxValue;
+        const int searchRadius = 8;
 
-                    Vector2I candidate = origin + new Vector2I(x, y);
-                    if (_navigationGrid.IsInBoundsv(candidate) && !_navigationGrid.IsPointSolid(candidate))
-                        return candidate;
+        for (int y = -searchRadius; y <= searchRadius; y++)
+        {
+            for (int x = -searchRadius; x <= searchRadius; x++)
+            {
+                Vector2I candidate = origin + new Vector2I(x, y);
+                if (!_navigationGrid.IsInBoundsv(candidate) || _navigationGrid.IsPointSolid(candidate))
+                    continue;
+
+                int distanceSquared = x * x + y * y;
+                if (distanceSquared < bestDistanceSquared)
+                {
+                    bestDistanceSquared = distanceSquared;
+                    bestCell = candidate;
                 }
             }
         }
 
-        return new Vector2I(-1, -1);
+        return bestCell;
     }
 
     private static Vector2I WorldToCell(Vector2 position)
