@@ -180,6 +180,9 @@ A first implementation may use a small state machine:
 
 Detection ranges, line-of-sight rules, navigation, and group behavior will be tuned during implementation.
 
+### First Walker enemy prototype (implementation status)
+The current enemy prototype adds one Walker to the main test scene. It detects the player within a configurable radius, pursues using direct movement, attacks when close enough, receives pistol damage, displays remaining health, and is removed after defeat. The player now has a temporary 100 HP health display and can be downed by attacks. Walker speed, detection/attack ranges, damage, health, and cooldown are test defaults only. This is a first greybox AI pass; navigation around complex obstacles, animation, audio, spawning, and final balancing are not implemented.
+
 ## 10. Loot and inventory
 
 ### Proposed loot categories

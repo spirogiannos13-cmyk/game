@@ -8,11 +8,17 @@ public partial class PlayerController : CharacterBody2D
     [Export] public float ShotDamage { get; set; } = 25.0f;
     [Export] public float ShotInterval { get; set; } = 0.28f;
     [Export] public float ReloadDuration { get; set; } = 1.25f;
+    [Export] public float MaxHealth { get; set; } = 100.0f;
 
     private Node2D _aimPivot = null!;
     private RayCast2D _shotRay = null!;
     private Line2D _shotTracer = null!;
     private Label _ammoLabel = null!;
+    private Label _healthLabel = null!;
+    private float _health;
+    private bool _isDead;
+
+    public bool IsDead => _isDead;
     private int _ammoInMagazine;
     private int _reserveAmmo = 48;
     private bool _isReloading;
@@ -24,14 +30,23 @@ public partial class PlayerController : CharacterBody2D
         _shotRay = GetNode<RayCast2D>("AimPivot/ShotRay");
         _shotTracer = GetNode<Line2D>("AimPivot/ShotTracer");
         _ammoLabel = GetNode<Label>("CombatHud/AmmoLabel");
+        _healthLabel = GetNode<Label>("CombatHud/HealthLabel");
         _ammoInMagazine = MagazineSize;
+        _health = MaxHealth;
         _shotRay.Enabled = true;
         _shotRay.AddException(this);
         UpdateAmmoLabel();
+        UpdateHealthLabel();
     }
 
     public override void _PhysicsProcess(double delta)
     {
+        if (_isDead)
+        {
+            Velocity = Vector2.Zero;
+            return;
+        }
+
         Vector2 inputDirection = Input.GetVector("move_left", "move_right", "move_up", "move_down");
         Velocity = inputDirection * MoveSpeed;
         MoveAndSlide();
@@ -46,6 +61,9 @@ public partial class PlayerController : CharacterBody2D
 
     public override void _Input(InputEvent @event)
     {
+        if (_isDead)
+            return;
+
         if (@event is InputEventMouseButton mouseButton
             && mouseButton.Pressed
             && mouseButton.ButtonIndex == MouseButton.Left)
@@ -60,6 +78,30 @@ public partial class PlayerController : CharacterBody2D
         {
             ReloadPistol();
             GetViewport().SetInputAsHandled();
+        }
+    }
+
+    public void TakeDamage(float damage)
+    {
+        if (_isDead || damage <= 0.0f)
+            return;
+
+        _health = Mathf.Max(0.0f, _health - damage);
+        _aimPivot.Modulate = new Color(1.0f, 0.48f, 0.42f, 1.0f);
+        UpdateHealthLabel();
+
+        SceneTreeTimer flashTimer = GetTree().CreateTimer(0.12);
+        flashTimer.Timeout += () =>
+        {
+            if (IsInsideTree() && !_isDead)
+                _aimPivot.Modulate = Colors.White;
+        };
+
+        if (_health <= 0.0f)
+        {
+            _isDead = true;
+            Velocity = Vector2.Zero;
+            _healthLabel.Text = "PLAYER DOWN";
         }
     }
 
@@ -123,6 +165,11 @@ public partial class PlayerController : CharacterBody2D
         _reserveAmmo -= loaded;
         _isReloading = false;
         UpdateAmmoLabel();
+    }
+
+    private void UpdateHealthLabel()
+    {
+        _healthLabel.Text = $"HEALTH   {Mathf.CeilToInt(_health):000} / {Mathf.CeilToInt(MaxHealth):000}";
     }
 
     private void UpdateAmmoLabel(string status = "")
