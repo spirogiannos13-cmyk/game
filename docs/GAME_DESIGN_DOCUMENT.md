@@ -29,7 +29,7 @@ The project prioritizes a polished, achievable first release over a large featur
 | World | Small open city divided into districts |
 | Engine | Godot 4 .NET |
 | Programming language | C# |
-| IDE | Microsoft Visual Studio |
+| IDE | Visual Studio Code with C# tooling |
 | Reference resolution | 1920 × 1080 |
 | Primary controls | WASD + mouse |
 | Initial target platform | Windows PC |
@@ -302,7 +302,7 @@ Save format, number of save slots, autosave checkpoints, and corruption recovery
 ### Confirmed
 - Godot 4 .NET.
 - C#.
-- Microsoft Visual Studio.
+- Visual Studio Code with C# tooling.
 - Windows PC as initial target.
 - GitHub repository: spirogiannos13-cmyk/game.
 - Feature branches and Pull Requests targeting main.
@@ -315,7 +315,7 @@ Save format, number of save slots, autosave checkpoints, and corruption recovery
 - Keep configuration and generated files out of version control.
 - Include reproducible setup and test instructions in relevant PRs.
 
-The exact Godot 4 .NET release and matching .NET SDK/runtime must be selected and documented before adding the executable project scaffold. The team should verify the selected release's compatibility with the installed Visual Studio version.
+The project baseline is Godot 4.7.2 .NET with a .NET 8 (net8.0) target. The current development editor is Visual Studio Code with C# tooling. Keep the engine and target framework aligned when upgrading.
 
 ## 20. Scope and release criteria
 
@@ -359,7 +359,7 @@ The following must be decided during the relevant development phase rather than 
 - Death penalties and checkpoint behavior.
 - Save slots and autosave rules.
 - Final art and audio sourcing pipeline.
-- Exact Godot/.NET/Visual Studio version combination.
+
 
 ---
 
