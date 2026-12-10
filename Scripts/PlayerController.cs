@@ -65,6 +65,7 @@ public partial class PlayerController : CharacterBody2D
         _levelLabel = GetNode<Label>("CombatHud/LevelLabel");
         _experienceLabel = GetNode<Label>("CombatHud/ExperienceLabel");
         BuildUpgradeSelectionUi();
+        _upgradeRandom.Randomize();
         UpdateItemLabel();
         _ammoInMagazine = MagazineSize;
         _health = MaxHealth;
@@ -263,7 +264,6 @@ public partial class PlayerController : CharacterBody2D
         {
             SizeFlagsHorizontal = Control.SizeFlags.ExpandFill,
             SizeFlagsVertical = Control.SizeFlags.ExpandFill,
-            ThemeOverrideConstants = { }
         };
         layout.AddThemeConstantOverride("separation", 16);
         panel.AddChild(layout);
@@ -272,7 +272,6 @@ public partial class PlayerController : CharacterBody2D
         {
             Text = "LEVEL UP",
             HorizontalAlignment = HorizontalAlignment.Center,
-            ThemeOverrideFontSizes = { }
         };
         heading.AddThemeColorOverride("font_color", new Color(0.36f, 0.94f, 0.58f, 1.0f));
         heading.AddThemeFontSizeOverride("font_size", 34);
