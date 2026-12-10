@@ -35,9 +35,9 @@ The first city-block implementation was merged in PR #3. This follow-up adds exp
 - [x] Add magazine ammunition, reserve ammunition, and R-key reload.
 - [x] Add a temporary shot tracer and a damageable test target with health feedback.
 - [ ] Validate pistol firing, collision blocking, reload, and target damage in Godot.
-- [ ] Define reusable melee and firearm interfaces.
-- [ ] Add melee combat.
-- [ ] Add initial weapon switching.
+- [x] Define a data-driven weapon definition resource with archetypes, rarity tiers, combat stats, and model silhouettes.
+- [x] Add an initial catalogue of distinct pistol, SMG, and shotgun weapon identities.
+- [ ] Integrate weapon definitions with player firing, weapon switching, and ammunition.
 
 The first combat implementation is a greybox prototype. Current damage, fire-rate, magazine, reserve-ammo, and reload values are temporary tuning defaults, not final balance. The test target is not an implemented zombie enemy.
 
