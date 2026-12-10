@@ -19,7 +19,7 @@ A single-player 2D HD top-down zombie survival game for Windows PC.
 
 ## Project status
 
-**First combat and enemy prototype.** The current project includes WASD movement, mouse-directed facing, a smoothed camera, a bounded urban street block, pistol raycast shooting and reload, a damageable test target, and a first Walker zombie. The Walker detects and pursues the player, attacks at close range, takes pistol damage, and can be defeated. The player has a temporary 100 HP health display and can be downed. Combat and enemy values remain prototype defaults.
+**First combat and enemy prototype.** The current project includes WASD movement, mouse-directed facing, a smoothed camera, a bounded urban street block, pistol raycast shooting and reload, a damageable test target, and a first Walker zombie. The Walker detects the player, uses grid-based A* pathfinding around static world obstacles, attacks at close range, takes pistol damage, and can be defeated. The player has a temporary 100 HP health display and can be downed. Combat and enemy values remain prototype defaults.
 
 ## Development workflow
 
