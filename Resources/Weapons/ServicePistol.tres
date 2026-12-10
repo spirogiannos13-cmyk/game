@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="WeaponDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Scripts/WeaponDefinition.cs" id="1_weapon"]
+
+[resource]
+script = ExtResource("1_weapon")
+WeaponId = "service_pistol"
+DisplayName = "M9 Service Pistol"
+ModelName = "M9 Standard Issue"
+Archetype = 0
+Rarity = 0
+Description = "A dependable service sidearm. Balanced handling and readily available ammunition."
+Damage = 25.0
+FireInterval = 0.28
+MagazineSize = 12
+ReloadDuration = 1.25
+StartingReserveAmmo = 48
+SpreadDegrees = 1.2
+StaggerPower = 1.0
+CloseRangeDamageMultiplier = 1.0
+ModelSilhouette = PackedVector2Array(3, -2, 8, -2, 8, -4, 23, -4, 25, -2, 25, 2, 8, 2, 7, 7, 2, 7)
+ModelColor = Color(0.16, 0.18, 0.19, 1)
+ModelScale = 1.0
