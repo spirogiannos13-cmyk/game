@@ -18,6 +18,6 @@ StartingReserveAmmo = 48
 SpreadDegrees = 1.2
 StaggerPower = 1.0
 CloseRangeDamageMultiplier = 1.0
-ModelSilhouette = PackedVector2Array(3, -2, 8, -2, 8, -4, 23, -4, 25, -2, 25, 2, 8, 2, 7, 7, 2, 7)
+ModelShape = 0
 ModelColor = Color(0.16, 0.18, 0.19, 1)
 ModelScale = 1.0
