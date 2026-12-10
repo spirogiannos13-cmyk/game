@@ -50,6 +50,7 @@ The first combat implementation is a greybox prototype. Current damage, fire-rat
 - [x] Add a temporary player health HUD and damage/downed state.
 - [ ] Validate pursuit, attack range/cooldown, player health, and Walker defeat in Godot.
 - [x] Add grid-based pathfinding around static world obstacles for the Walker.
+- [x] Add a controlled Walker spawner with initial enemies, timed reinforcements, spawn-distance checks, and an alive-enemy cap.
 - [ ] Improve navigation around other moving enemies.
 - [ ] Add animation and audio feedback.
 - [ ] Add Runner and Brute variants.
