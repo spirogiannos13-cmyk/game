@@ -14,6 +14,8 @@ public partial class PlayerController : CharacterBody2D
     [Export] public float StaminaDrainPerSecond { get; set; } = 28.0f;
     [Export] public float StaminaRecoveryPerSecond { get; set; } = 20.0f;
     [Export] public float StaminaRecoveryDelay { get; set; } = 0.75f;
+    [Export] public float ExhaustedSpeedMultiplier { get; set; } = 0.75f;
+    [Export] public float SprintRecoveryThreshold { get; set; } = 25.0f;
 
     private Node2D _aimPivot = null!;
     private RayCast2D _shotRay = null!;
@@ -26,6 +28,7 @@ public partial class PlayerController : CharacterBody2D
     private float _health;
     private float _stamina;
     private float _staminaRecoveryTimer;
+    private bool _isExhausted;
     private bool _isDead;
 
     public bool IsDead => _isDead;
@@ -78,8 +81,16 @@ public partial class PlayerController : CharacterBody2D
                 _stamina = Mathf.Min(MaxStamina, _stamina + StaminaRecoveryPerSecond * deltaTime);
         }
 
-        float currentSpeed = isSprinting ? MoveSpeed * SprintSpeedMultiplier : MoveSpeed;
+        if (_isExhausted && _stamina >= MaxStamina * (SprintRecoveryThreshold / 100.0f))
+            _isExhausted = false;
+
+        float currentSpeed = _isExhausted
+            ? MoveSpeed * ExhaustedSpeedMultiplier
+            : isSprinting ? MoveSpeed * SprintSpeedMultiplier : MoveSpeed;
         Velocity = inputDirection * currentSpeed;
+        if (_stamina <= 0.0f && isSprinting)
+            _isExhausted = true;
+
         UpdateStaminaLabel();
         MoveAndSlide();
     }
@@ -252,7 +263,15 @@ public partial class PlayerController : CharacterBody2D
 
     private void UpdateStaminaLabel()
     {
+        if (_isExhausted)
+        {
+            _staminaLabel.Text = $"EXHAUSTED   RECOVER TO {Mathf.CeilToInt(MaxStamina * (SprintRecoveryThreshold / 100.0f)):000}";
+            _staminaLabel.AddThemeColorOverride("font_color", new Color(1.0f, 0.55f, 0.32f, 1.0f));
+            return;
+        }
+
         _staminaLabel.Text = $"STAMINA   {Mathf.CeilToInt(_stamina):000} / {Mathf.CeilToInt(MaxStamina):000}";
+        _staminaLabel.AddThemeColorOverride("font_color", new Color(0.35f, 0.92f, 0.82f, 1.0f));
     }
 
     private void UpdateHealthLabel()

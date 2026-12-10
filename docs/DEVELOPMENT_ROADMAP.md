@@ -57,6 +57,7 @@ The first Walker is a greybox enemy. Its stats and the player's 100 HP are tempo
 
 ## Stage 5 – Survival and inventory
 - [x] Add a first stamina prototype with sprinting and recovery.
+- [x] Add an exhaustion state with reduced movement speed and a recovery threshold before sprinting is available again.
 - Health and stamina (full survival balancing and integration).
 - Item definitions and pickup.
 - Inventory UI and capacity rules.
