@@ -47,12 +47,13 @@ The first combat implementation is a greybox prototype. Current damage, fire-rat
 - [x] Add Walker health, pistol damage handling, hit flash, and defeat state.
 - [x] Add a temporary player health HUD and damage/downed state.
 - [ ] Validate pursuit, attack range/cooldown, player health, and Walker defeat in Godot.
-- [ ] Improve navigation around obstacles and other enemies.
+- [x] Add grid-based pathfinding around static world obstacles for the Walker.
+- [ ] Improve navigation around other moving enemies.
 - [ ] Add animation and audio feedback.
 - [ ] Add Runner and Brute variants.
 - [ ] Add boss encounter prototype.
 
-The first Walker is a greybox enemy. Its stats and the player's 100 HP are temporary test values. It uses direct pursuit rather than navigation/pathfinding and is not final enemy behavior.
+The first Walker is a greybox enemy. Its stats and the player's 100 HP are temporary test values. It now builds a coarse A* navigation grid from static world collision and refreshes its route as the player moves. Moving-enemy avoidance, dynamic obstacle updates, and final navigation tuning remain future work.
 
 ## Stage 5 – Survival and inventory
 - Health and stamina.
