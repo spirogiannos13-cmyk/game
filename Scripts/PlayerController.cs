@@ -15,6 +15,8 @@ public partial class PlayerController : CharacterBody2D
     private Line2D _shotTracer = null!;
     private Label _ammoLabel = null!;
     private Label _healthLabel = null!;
+    private Label _interactionLabel = null!;
+    private Node2D? _nearbyInteractable;
     private float _health;
     private bool _isDead;
 
@@ -31,6 +33,7 @@ public partial class PlayerController : CharacterBody2D
         _shotTracer = GetNode<Line2D>("AimPivot/ShotTracer");
         _ammoLabel = GetNode<Label>("CombatHud/AmmoLabel");
         _healthLabel = GetNode<Label>("CombatHud/HealthLabel");
+        _interactionLabel = GetNode<Label>("CombatHud/InteractionLabel");
         _ammoInMagazine = MagazineSize;
         _health = MaxHealth;
         _shotRay.Enabled = true;
@@ -57,6 +60,8 @@ public partial class PlayerController : CharacterBody2D
         Vector2 directionToMouse = GetGlobalMousePosition() - GlobalPosition;
         if (directionToMouse.LengthSquared() > 0.001f)
             _aimPivot.GlobalRotation = directionToMouse.Angle();
+
+        UpdateNearbyInteractable();
     }
 
     public override void _Input(InputEvent @event)
@@ -77,6 +82,14 @@ public partial class PlayerController : CharacterBody2D
             && keyEvent.Pressed && !keyEvent.Echo && keyEvent.Keycode == Key.R)
         {
             ReloadPistol();
+            GetViewport().SetInputAsHandled();
+            return;
+        }
+
+        if (@event is InputEventKey interactEvent
+            && interactEvent.Pressed && !interactEvent.Echo && interactEvent.Keycode == Key.E)
+        {
+            InteractWithNearbyObject();
             GetViewport().SetInputAsHandled();
         }
     }
@@ -105,6 +118,47 @@ public partial class PlayerController : CharacterBody2D
         }
     }
 
+    public void AddReserveAmmo(int amount)
+    {
+        if (amount <= 0 || _isDead)
+            return;
+
+        _reserveAmmo += amount;
+        UpdateAmmoLabel();
+    }
+
+    private void UpdateNearbyInteractable()
+    {
+        _nearbyInteractable = null;
+        float nearestDistance = 88.0f;
+
+        foreach (Node candidate in GetTree().GetNodesInGroup("interactables"))
+        {
+            if (candidate is not Node2D interactable || !GodotObject.IsInstanceValid(interactable))
+                continue;
+
+            float distance = GlobalPosition.DistanceTo(interactable.GlobalPosition);
+            if (distance < nearestDistance)
+            {
+                nearestDistance = distance;
+                _nearbyInteractable = interactable;
+            }
+        }
+
+        _interactionLabel.Visible = _nearbyInteractable != null;
+        _interactionLabel.Text = _nearbyInteractable != null ? "E  -  SEARCH SUPPLY CACHE" : "";
+    }
+
+    private void InteractWithNearbyObject()
+    {
+        if (_nearbyInteractable == null || !GodotObject.IsInstanceValid(_nearbyInteractable))
+            return;
+
+        if (_nearbyInteractable.HasMethod("Interact"))
+            _nearbyInteractable.Call("Interact", this);
+
+        UpdateNearbyInteractable();
+    }
     private void FirePistol()
     {
         if (_isReloading)
