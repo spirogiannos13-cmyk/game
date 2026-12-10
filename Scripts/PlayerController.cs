@@ -9,6 +9,11 @@ public partial class PlayerController : CharacterBody2D
     [Export] public float ShotInterval { get; set; } = 0.28f;
     [Export] public float ReloadDuration { get; set; } = 1.25f;
     [Export] public float MaxHealth { get; set; } = 100.0f;
+    [Export] public float MaxStamina { get; set; } = 100.0f;
+    [Export] public float SprintSpeedMultiplier { get; set; } = 1.45f;
+    [Export] public float StaminaDrainPerSecond { get; set; } = 28.0f;
+    [Export] public float StaminaRecoveryPerSecond { get; set; } = 20.0f;
+    [Export] public float StaminaRecoveryDelay { get; set; } = 0.75f;
 
     private Node2D _aimPivot = null!;
     private RayCast2D _shotRay = null!;
@@ -16,8 +21,11 @@ public partial class PlayerController : CharacterBody2D
     private Label _ammoLabel = null!;
     private Label _healthLabel = null!;
     private Label _interactionLabel = null!;
+    private Label _staminaLabel = null!;
     private Node2D? _nearbyInteractable;
     private float _health;
+    private float _stamina;
+    private float _staminaRecoveryTimer;
     private bool _isDead;
 
     public bool IsDead => _isDead;
@@ -34,12 +42,15 @@ public partial class PlayerController : CharacterBody2D
         _ammoLabel = GetNode<Label>("CombatHud/AmmoLabel");
         _healthLabel = GetNode<Label>("CombatHud/HealthLabel");
         _interactionLabel = GetNode<Label>("CombatHud/InteractionLabel");
+        _staminaLabel = GetNode<Label>("CombatHud/StaminaLabel");
         _ammoInMagazine = MagazineSize;
         _health = MaxHealth;
+        _stamina = MaxStamina;
         _shotRay.Enabled = true;
         _shotRay.AddException(this);
         UpdateAmmoLabel();
         UpdateHealthLabel();
+        UpdateStaminaLabel();
     }
 
     public override void _PhysicsProcess(double delta)
@@ -50,8 +61,26 @@ public partial class PlayerController : CharacterBody2D
             return;
         }
 
+        float deltaTime = (float)delta;
         Vector2 inputDirection = Input.GetVector("move_left", "move_right", "move_up", "move_down");
-        Velocity = inputDirection * MoveSpeed;
+        bool wantsToSprint = Input.IsKeyPressed(Key.Shift) && inputDirection.LengthSquared() > 0.01f;
+        bool isSprinting = wantsToSprint && _stamina > 0.0f;
+
+        if (isSprinting)
+        {
+            _stamina = Mathf.Max(0.0f, _stamina - StaminaDrainPerSecond * deltaTime);
+            _staminaRecoveryTimer = StaminaRecoveryDelay;
+        }
+        else
+        {
+            _staminaRecoveryTimer = Mathf.Max(0.0f, _staminaRecoveryTimer - deltaTime);
+            if (_staminaRecoveryTimer <= 0.0f)
+                _stamina = Mathf.Min(MaxStamina, _stamina + StaminaRecoveryPerSecond * deltaTime);
+        }
+
+        float currentSpeed = isSprinting ? MoveSpeed * SprintSpeedMultiplier : MoveSpeed;
+        Velocity = inputDirection * currentSpeed;
+        UpdateStaminaLabel();
         MoveAndSlide();
     }
 
@@ -219,6 +248,11 @@ public partial class PlayerController : CharacterBody2D
         _reserveAmmo -= loaded;
         _isReloading = false;
         UpdateAmmoLabel();
+    }
+
+    private void UpdateStaminaLabel()
+    {
+        _staminaLabel.Text = $"STAMINA   {Mathf.CeilToInt(_stamina):000} / {Mathf.CeilToInt(MaxStamina):000}";
     }
 
     private void UpdateHealthLabel()
