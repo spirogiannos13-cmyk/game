@@ -35,6 +35,12 @@ public partial class PlayerController : CharacterBody2D
     private int _experience;
     private int _experienceToNextLevel = 100;
     private float _levelUpNoticeTimer;
+    private int _pendingUpgradeSelections;
+    private bool _isUpgradeSelectionActive;
+    private Control? _upgradeOverlay;
+    private Label? _upgradeTitleLabel;
+    private VBoxContainer? _upgradeOptionsContainer;
+    private readonly RandomNumberGenerator _upgradeRandom = new();
     private float _stamina;
     private float _staminaRecoveryTimer;
     private bool _isExhausted;
@@ -58,6 +64,7 @@ public partial class PlayerController : CharacterBody2D
         _itemLabel = GetNode<Label>("CombatHud/ItemLabel");
         _levelLabel = GetNode<Label>("CombatHud/LevelLabel");
         _experienceLabel = GetNode<Label>("CombatHud/ExperienceLabel");
+        BuildUpgradeSelectionUi();
         UpdateItemLabel();
         _ammoInMagazine = MagazineSize;
         _health = MaxHealth;
@@ -72,7 +79,7 @@ public partial class PlayerController : CharacterBody2D
 
     public override void _PhysicsProcess(double delta)
     {
-        if (_isDead)
+        if (_isDead || _isUpgradeSelectionActive)
         {
             Velocity = Vector2.Zero;
             return;
@@ -126,7 +133,7 @@ public partial class PlayerController : CharacterBody2D
 
     public override void _Input(InputEvent @event)
     {
-        if (_isDead)
+        if (_isDead || _isUpgradeSelectionActive)
             return;
 
         if (@event is InputEventMouseButton mouseButton
@@ -189,12 +196,211 @@ public partial class PlayerController : CharacterBody2D
             _experience -= _experienceToNextLevel;
             _level++;
             _experienceToNextLevel = CalculateExperienceRequirement(_level);
-            _levelUpNoticeTimer = 2.5f;
-            _levelLabel.Text = $"LEVEL {_level}  -  LEVEL UP!";
-            _levelLabel.AddThemeColorOverride("font_color", new Color(1.0f, 0.78f, 0.35f, 1.0f));
+            _pendingUpgradeSelections++;
         }
 
         UpdateExperienceHud();
+        if (_pendingUpgradeSelections > 0 && !_isUpgradeSelectionActive)
+            ShowNextUpgradeSelection();
+    }
+
+
+    private sealed record UpgradeOption(string Id, string Title, string Description);
+
+    private static readonly UpgradeOption[] AvailableUpgrades =
+    {
+        new("health", "FIELD MEDIC", "+20 maximum health and restore 20 health."),
+        new("stamina", "ENDURANCE TRAINING", "+25 maximum stamina and restore 25 stamina."),
+        new("mobility", "LIGHT FOOTWORK", "+8% movement speed."),
+        new("damage", "HARDENED AMMO", "+10% pistol damage."),
+        new("magazine", "EXTENDED MAGAZINE", "+2 rounds to the pistol magazine."),
+        new("reload", "QUICK HANDS", "Reload the pistol 15% faster.")
+    };
+
+    private void BuildUpgradeSelectionUi()
+    {
+        ColorRect dimmer = new()
+        {
+            Name = "UpgradeSelectionOverlay",
+            Color = new Color(0.015f, 0.025f, 0.02f, 0.88f),
+            MouseFilter = Control.MouseFilterEnum.Stop,
+            Visible = false,
+            ProcessMode = Node.ProcessModeEnum.Always
+        };
+        dimmer.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.FullRect);
+        GetNode<CanvasLayer>("CombatHud").AddChild(dimmer);
+        _upgradeOverlay = dimmer;
+
+        CenterContainer center = new()
+        {
+            ProcessMode = Node.ProcessModeEnum.Always
+        };
+        center.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.FullRect);
+        dimmer.AddChild(center);
+
+        PanelContainer panel = new()
+        {
+            CustomMinimumSize = new Vector2(720.0f, 430.0f),
+            MouseFilter = Control.MouseFilterEnum.Stop
+        };
+        StyleBoxFlat panelStyle = new()
+        {
+            BgColor = new Color(0.055f, 0.075f, 0.065f, 1.0f),
+            BorderColor = new Color(0.25f, 0.78f, 0.48f, 1.0f),
+            BorderWidthLeft = 2,
+            BorderWidthTop = 2,
+            BorderWidthRight = 2,
+            BorderWidthBottom = 2,
+            CornerRadiusTopLeft = 12,
+            CornerRadiusTopRight = 12,
+            CornerRadiusBottomLeft = 12,
+            CornerRadiusBottomRight = 12
+        };
+        panel.AddThemeStyleboxOverride("panel", panelStyle);
+        center.AddChild(panel);
+
+        VBoxContainer layout = new()
+        {
+            SizeFlagsHorizontal = Control.SizeFlags.ExpandFill,
+            SizeFlagsVertical = Control.SizeFlags.ExpandFill,
+            ThemeOverrideConstants = { }
+        };
+        layout.AddThemeConstantOverride("separation", 16);
+        panel.AddChild(layout);
+
+        Label heading = new()
+        {
+            Text = "LEVEL UP",
+            HorizontalAlignment = HorizontalAlignment.Center,
+            ThemeOverrideFontSizes = { }
+        };
+        heading.AddThemeColorOverride("font_color", new Color(0.36f, 0.94f, 0.58f, 1.0f));
+        heading.AddThemeFontSizeOverride("font_size", 34);
+        layout.AddChild(heading);
+
+        _upgradeTitleLabel = new Label
+        {
+            Text = "CHOOSE ONE UPGRADE",
+            HorizontalAlignment = HorizontalAlignment.Center
+        };
+        _upgradeTitleLabel.AddThemeColorOverride("font_color", new Color(0.9f, 0.9f, 0.82f, 1.0f));
+        _upgradeTitleLabel.AddThemeFontSizeOverride("font_size", 18);
+        layout.AddChild(_upgradeTitleLabel);
+
+        _upgradeOptionsContainer = new VBoxContainer
+        {
+            SizeFlagsHorizontal = Control.SizeFlags.ExpandFill,
+            SizeFlagsVertical = Control.SizeFlags.ExpandFill
+        };
+        _upgradeOptionsContainer.AddThemeConstantOverride("separation", 12);
+        layout.AddChild(_upgradeOptionsContainer);
+    }
+
+    private void ShowNextUpgradeSelection()
+    {
+        if (_upgradeOverlay == null || _upgradeOptionsContainer == null || _upgradeTitleLabel == null)
+            return;
+
+        _isUpgradeSelectionActive = true;
+        GetTree().Paused = true;
+        _upgradeOverlay.Visible = true;
+        _upgradeTitleLabel.Text = $"LEVEL {_level:00}  -  CHOOSE ONE UPGRADE";
+
+        foreach (Node child in _upgradeOptionsContainer.GetChildren())
+        {
+            _upgradeOptionsContainer.RemoveChild(child);
+            child.QueueFree();
+        }
+
+        List<UpgradeOption> choices = new(AvailableUpgrades);
+        for (int i = 0; i < 3 && choices.Count > 0; i++)
+        {
+            int choiceIndex = _upgradeRandom.RandiRange(0, choices.Count - 1);
+            UpgradeOption option = choices[choiceIndex];
+            choices.RemoveAt(choiceIndex);
+
+            Button button = new()
+            {
+                Text = $"{option.Title}\n{option.Description}",
+                CustomMinimumSize = new Vector2(0.0f, 82.0f),
+                SizeFlagsHorizontal = Control.SizeFlags.ExpandFill,
+                FocusMode = Control.FocusModeEnum.All
+            };
+            button.AddThemeFontSizeOverride("font_size", 18);
+            button.AddThemeColorOverride("font_color", new Color(0.94f, 0.95f, 0.88f, 1.0f));
+            StyleBoxFlat buttonStyle = new()
+            {
+                BgColor = new Color(0.10f, 0.16f, 0.12f, 1.0f),
+                BorderColor = new Color(0.22f, 0.55f, 0.34f, 1.0f),
+                BorderWidthLeft = 1,
+                BorderWidthTop = 1,
+                BorderWidthRight = 1,
+                BorderWidthBottom = 1,
+                CornerRadiusTopLeft = 8,
+                CornerRadiusTopRight = 8,
+                CornerRadiusBottomLeft = 8,
+                CornerRadiusBottomRight = 8,
+                ContentMarginLeft = 18.0f,
+                ContentMarginRight = 18.0f,
+                ContentMarginTop = 10.0f,
+                ContentMarginBottom = 10.0f
+            };
+            button.AddThemeStyleboxOverride("normal", buttonStyle);
+            button.Pressed += () => SelectUpgrade(option);
+            _upgradeOptionsContainer.AddChild(button);
+        }
+    }
+
+    private void SelectUpgrade(UpgradeOption option)
+    {
+        ApplyUpgrade(option.Id);
+        _pendingUpgradeSelections = Mathf.Max(0, _pendingUpgradeSelections - 1);
+
+        if (_pendingUpgradeSelections > 0)
+        {
+            ShowNextUpgradeSelection();
+            return;
+        }
+
+        if (_upgradeOverlay != null)
+            _upgradeOverlay.Visible = false;
+
+        _isUpgradeSelectionActive = false;
+        GetTree().Paused = false;
+        UpdateHealthLabel();
+        UpdateStaminaLabel();
+        UpdateAmmoLabel();
+    }
+
+    private void ApplyUpgrade(string upgradeId)
+    {
+        switch (upgradeId)
+        {
+            case "health":
+                MaxHealth += 20.0f;
+                _health = Mathf.Min(MaxHealth, _health + 20.0f);
+                UpdateHealthLabel();
+                break;
+            case "stamina":
+                MaxStamina += 25.0f;
+                _stamina = Mathf.Min(MaxStamina, _stamina + 25.0f);
+                UpdateStaminaLabel();
+                break;
+            case "mobility":
+                MoveSpeed *= 1.08f;
+                break;
+            case "damage":
+                ShotDamage *= 1.10f;
+                break;
+            case "magazine":
+                MagazineSize += 2;
+                _ammoInMagazine += 2;
+                UpdateAmmoLabel();
+                break;
+            case "reload":
+                ReloadDuration = Mathf.Max(0.25f, ReloadDuration * 0.85f);
+                break;
+        }
     }
 
     private static int CalculateExperienceRequirement(int level)
