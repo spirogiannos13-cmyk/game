@@ -14,24 +14,32 @@ size = Vector2(40, 1640)
 [node name="CityBlock" parent="." instance=ExtResource("2_city_block")]
 
 [node name="TopWall" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 1
 position = Vector2(0, -820)
 
 [node name="TopWallShape" type="CollisionShape2D" parent="TopWall"]
 shape = SubResource("RectangleShape2D_horizontal_wall")
 
 [node name="BottomWall" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 1
 position = Vector2(0, 820)
 
 [node name="BottomWallShape" type="CollisionShape2D" parent="BottomWall"]
 shape = SubResource("RectangleShape2D_horizontal_wall")
 
 [node name="LeftWall" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 1
 position = Vector2(-1220, 0)
 
 [node name="LeftWallShape" type="CollisionShape2D" parent="LeftWall"]
 shape = SubResource("RectangleShape2D_vertical_wall")
 
 [node name="RightWall" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 1
 position = Vector2(1220, 0)
 
 [node name="RightWallShape" type="CollisionShape2D" parent="RightWall"]
