@@ -26,9 +26,15 @@ public partial class PlayerController : CharacterBody2D
     private Label _interactionLabel = null!;
     private Label _staminaLabel = null!;
     private Label _itemLabel = null!;
+    private Label _levelLabel = null!;
+    private Label _experienceLabel = null!;
     private readonly Dictionary<string, int> _inventoryItems = new();
     private Node2D? _nearbyInteractable;
     private float _health;
+    private int _level = 1;
+    private int _experience;
+    private int _experienceToNextLevel = 100;
+    private float _levelUpNoticeTimer;
     private float _stamina;
     private float _staminaRecoveryTimer;
     private bool _isExhausted;
@@ -50,6 +56,8 @@ public partial class PlayerController : CharacterBody2D
         _interactionLabel = GetNode<Label>("CombatHud/InteractionLabel");
         _staminaLabel = GetNode<Label>("CombatHud/StaminaLabel");
         _itemLabel = GetNode<Label>("CombatHud/ItemLabel");
+        _levelLabel = GetNode<Label>("CombatHud/LevelLabel");
+        _experienceLabel = GetNode<Label>("CombatHud/ExperienceLabel");
         UpdateItemLabel();
         _ammoInMagazine = MagazineSize;
         _health = MaxHealth;
@@ -59,6 +67,7 @@ public partial class PlayerController : CharacterBody2D
         UpdateAmmoLabel();
         UpdateHealthLabel();
         UpdateStaminaLabel();
+        UpdateExperienceHud();
     }
 
     public override void _PhysicsProcess(double delta)
@@ -107,6 +116,12 @@ public partial class PlayerController : CharacterBody2D
             _aimPivot.GlobalRotation = directionToMouse.Angle();
 
         UpdateNearbyInteractable();
+        if (_levelUpNoticeTimer > 0.0f)
+        {
+            _levelUpNoticeTimer = Mathf.Max(0.0f, _levelUpNoticeTimer - (float)delta);
+            if (_levelUpNoticeTimer <= 0.0f)
+                UpdateExperienceHud();
+        }
     }
 
     public override void _Input(InputEvent @event)
@@ -161,6 +176,41 @@ public partial class PlayerController : CharacterBody2D
             Velocity = Vector2.Zero;
             _healthLabel.Text = "PLAYER DOWN";
         }
+    }
+
+    public void AddExperience(int amount)
+    {
+        if (_isDead || amount <= 0)
+            return;
+
+        _experience += amount;
+        while (_experience >= _experienceToNextLevel)
+        {
+            _experience -= _experienceToNextLevel;
+            _level++;
+            _experienceToNextLevel = CalculateExperienceRequirement(_level);
+            _levelUpNoticeTimer = 2.5f;
+            _levelLabel.Text = $"LEVEL {_level}  -  LEVEL UP!";
+            _levelLabel.AddThemeColorOverride("font_color", new Color(1.0f, 0.78f, 0.35f, 1.0f));
+        }
+
+        UpdateExperienceHud();
+    }
+
+    private static int CalculateExperienceRequirement(int level)
+    {
+        return Mathf.RoundToInt(100.0f * Mathf.Pow(1.18f, level - 1));
+    }
+
+    private void UpdateExperienceHud()
+    {
+        if (_levelUpNoticeTimer <= 0.0f)
+        {
+            _levelLabel.Text = $"LEVEL {_level:00}";
+            _levelLabel.AddThemeColorOverride("font_color", new Color(0.35f, 0.92f, 0.82f, 1.0f));
+        }
+
+        _experienceLabel.Text = $"XP  {_experience:000} / {_experienceToNextLevel:000}";
     }
 
     public void AddReserveAmmo(int amount)
