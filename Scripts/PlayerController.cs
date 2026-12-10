@@ -583,7 +583,7 @@ public partial class PlayerController : CharacterBody2D
         ShotInterval = _equippedWeapon.FireInterval;
         ReloadDuration = _equippedWeapon.ReloadDuration;
 
-        Vector2[] silhouette = new Vector2[_equippedWeapon.ModelSilhouette.Count];
+        Vector2[] silhouette = new Vector2[_equippedWeapon.ModelSilhouette.Length];
         for (int i = 0; i < silhouette.Length; i++)
             silhouette[i] = _equippedWeapon.ModelSilhouette[i];
         if (silhouette.Length >= 3)
