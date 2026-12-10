@@ -52,8 +52,6 @@ public partial class PlayerController : CharacterBody2D
     private bool _isDead;
 
     public bool IsDead => _isDead;
-    private int _ammoInMagazine;
-    private int _reserveAmmo = 48;
     private bool _isReloading;
     private ulong _nextShotTime;
     private readonly List<WeaponDefinition> _weaponLoadout = new();
@@ -671,24 +669,6 @@ public partial class PlayerController : CharacterBody2D
         _shotTracer.Visible = true;
         SceneTreeTimer timer = GetTree().CreateTimer(0.075);
         timer.Timeout += () => _shotTracer.Visible = false;
-    }
-
-    private async void ReloadPistol()
-    {
-        if (_isReloading || _ammoInMagazine >= MagazineSize || _reserveAmmo <= 0)
-            return;
-
-        _isReloading = true;
-        UpdateAmmoLabel("RELOADING...");
-        SceneTreeTimer timer = GetTree().CreateTimer(ReloadDuration);
-        await ToSignal(timer, SceneTreeTimer.SignalName.Timeout);
-
-        int needed = MagazineSize - _ammoInMagazine;
-        int loaded = Math.Min(needed, _reserveAmmo);
-        _ammoInMagazine += loaded;
-        _reserveAmmo -= loaded;
-        _isReloading = false;
-        UpdateAmmoLabel();
     }
 
     private void UpdateStaminaLabel()
