@@ -439,6 +439,8 @@ public partial class PlayerController : CharacterBody2D
             case "magazine":
                 if (_equippedWeapon != null)
                 {
+                    _equippedWeapon.MagazineSize += 2;
+                    MagazineSize = _equippedWeapon.MagazineSize;
                     Vector2I ammo = _weaponAmmo[_equippedWeapon.WeaponId];
                     _weaponAmmo[_equippedWeapon.WeaponId] = new Vector2I(ammo.X + 2, ammo.Y);
                     UpdateAmmoLabel();
