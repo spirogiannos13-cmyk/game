@@ -19,7 +19,7 @@ A single-player 2D HD top-down zombie survival game for Windows PC.
 
 ## Project status
 
-**First city-block prototype with a cyberpunk-inspired visual pass.** The current build includes the tested top-down player controller, mouse-directed facing, smoothed camera, collision, a bounded urban street block, building collision, sidewalks, road markings, a restrained neon-noir street palette, detailed rooftop silhouettes, skylights, HVAC equipment, signage, road wear, crosswalks, and explicit building blocker polygons.
+**Player and first combat prototype.** The current project includes WASD movement, mouse-directed facing, a smoothed camera, a bounded urban street block, and a pistol combat prototype with raycast shots, a 12-round magazine, 48 reserve rounds, reload, a short tracer, and a damageable test target. Combat values are temporary prototype defaults and still require local Godot playtesting.
 
 ## Development workflow
 
