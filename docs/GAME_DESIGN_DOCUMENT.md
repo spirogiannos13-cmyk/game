@@ -138,7 +138,12 @@ Combat is real-time with free mouse aiming.
 - Appropriate visual and audio feedback.
 - Clear feedback when an attack misses, hits, or cannot be performed.
 
-Weapon statistics and balance are intentionally left open until the first combat prototype can be tested.
+### First playable prototype (implementation status)
+The current combat branch adds a mouse-fired pistol using a raycast, a temporary tracer, a 12-round magazine, 48 reserve rounds, an R-key reload, and a damageable test target with health feedback. The current prototype values (25 damage per shot, 0.28-second shot interval, and 1.25-second reload) are test defaults only, not approved final balance. The target is a temporary stand-in for future infected enemies.
+
+Melee, weapon switching, enemy AI, final combat effects, and audio are not implemented yet. Local Godot build and runtime testing are still required before this prototype can be considered validated.
+
+Weapon statistics and balance remain open until the combat prototype has been playtested.
 
 ## 9. Infected enemies
 
