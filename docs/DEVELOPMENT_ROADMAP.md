@@ -59,7 +59,7 @@ The first Walker is a greybox enemy. Its stats and the player's 100 HP are tempo
 - [x] Add a first stamina prototype with sprinting and recovery.
 - [x] Add an exhaustion state with reduced movement speed and a recovery threshold before sprinting is available again.
 - Health and stamina (full survival balancing and integration).
-- Item definitions and pickup.
+- [x] Add data-driven item definitions and interactable pickups for medical supplies and scrap.
 - Inventory UI and capacity rules.
 - Loot containers.
 
