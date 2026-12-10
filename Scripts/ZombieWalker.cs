@@ -171,7 +171,7 @@ public partial class ZombieWalker : CharacterBody2D
         };
 
         // Build once from the static world collision on layer 1.
-        World2D world = GetViewport().GetWorld2D();
+        World2D world = GetWorld2D();
 
         PhysicsDirectSpaceState2D spaceState = world.DirectSpaceState;
         for (int y = 0; y < GridHeight; y++)
