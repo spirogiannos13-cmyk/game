@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Scripts/ItemDefinition.cs" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+ItemId = "medical_supplies"
+DisplayName = "Medical Supplies"
+Category = "Medical"
+Description = "Basic medical supplies recovered from the city."
+Stackable = true
+MaxStackSize = 10
