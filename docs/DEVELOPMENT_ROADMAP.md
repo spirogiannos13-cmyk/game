@@ -37,7 +37,9 @@ The first city-block implementation was merged in PR #3. This follow-up adds exp
 - [ ] Validate pistol firing, collision blocking, reload, and target damage in Godot.
 - [x] Define a data-driven weapon definition resource with archetypes, rarity tiers, combat stats, and model silhouettes.
 - [x] Add an initial catalogue of distinct pistol, SMG, and shotgun weapon identities.
-- [ ] Integrate weapon definitions with player firing, weapon switching, and ammunition.
+- [x] Integrate weapon definitions with player firing, weapon switching, per-weapon ammunition, and combat HUD.
+- [ ] Add archetype-specific projectile behavior, including shotgun pellets and advanced automatic-fire tuning.
+- [ ] Add weapon pickups, loot rarity weights, and permanent inventory ownership.
 
 The first combat implementation is a greybox prototype. Current damage, fire-rate, magazine, reserve-ammo, and reload values are temporary tuning defaults, not final balance. The test target is not an implemented zombie enemy.
 

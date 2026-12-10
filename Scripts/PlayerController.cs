@@ -22,6 +22,8 @@ public partial class PlayerController : CharacterBody2D
     private Node2D _aimPivot = null!;
     private RayCast2D _shotRay = null!;
     private Line2D _shotTracer = null!;
+    private Polygon2D _weaponVisual = null!;
+    private Label _weaponLabel = null!;
     private Label _ammoLabel = null!;
     private Label _healthLabel = null!;
     private Label _shieldLabel = null!;
@@ -50,17 +52,21 @@ public partial class PlayerController : CharacterBody2D
     private bool _isDead;
 
     public bool IsDead => _isDead;
-    private int _ammoInMagazine;
-    private int _reserveAmmo = 48;
     private bool _isReloading;
     private ulong _nextShotTime;
+    private readonly List<WeaponDefinition> _weaponLoadout = new();
+    private readonly Dictionary<string, Vector2I> _weaponAmmo = new();
+    private WeaponDefinition? _equippedWeapon;
+    private int _equippedWeaponIndex;
 
     public override void _Ready()
     {
         _aimPivot = GetNode<Node2D>("AimPivot");
         _shotRay = GetNode<RayCast2D>("AimPivot/ShotRay");
         _shotTracer = GetNode<Line2D>("AimPivot/ShotTracer");
+        _weaponVisual = GetNode<Polygon2D>("AimPivot/Weapon");
         _ammoLabel = GetNode<Label>("CombatHud/AmmoLabel");
+        _weaponLabel = GetNode<Label>("CombatHud/WeaponLabel");
         _healthLabel = GetNode<Label>("CombatHud/HealthLabel");
         _shieldLabel = GetNode<Label>("CombatHud/ShieldLabel");
         _interactionLabel = GetNode<Label>("CombatHud/InteractionLabel");
@@ -71,13 +77,14 @@ public partial class PlayerController : CharacterBody2D
         BuildUpgradeSelectionUi();
         _upgradeRandom.Randomize();
         UpdateItemLabel();
-        _ammoInMagazine = MagazineSize;
+        InitializeWeaponLoadout();
         _health = MaxHealth;
         _shield = MaxShield;
         _stamina = MaxStamina;
         _shotRay.Enabled = true;
         _shotRay.AddException(this);
         UpdateAmmoLabel();
+        UpdateWeaponLabel();
         UpdateHealthLabel();
         UpdateShieldLabel();
         UpdateStaminaLabel();
@@ -130,6 +137,8 @@ public partial class PlayerController : CharacterBody2D
             _aimPivot.GlobalRotation = directionToMouse.Angle();
 
         UpdateNearbyInteractable();
+        if (_equippedWeapon != null && _equippedWeapon.Archetype == WeaponArchetype.SubmachineGun && Input.IsMouseButtonPressed(MouseButton.Left))
+            FireEquippedWeapon();
         if (_levelUpNoticeTimer > 0.0f)
         {
             _levelUpNoticeTimer = Mathf.Max(0.0f, _levelUpNoticeTimer - (float)delta);
@@ -147,17 +156,26 @@ public partial class PlayerController : CharacterBody2D
             && mouseButton.Pressed
             && mouseButton.ButtonIndex == MouseButton.Left)
         {
-            FirePistol();
+            FireEquippedWeapon();
             GetViewport().SetInputAsHandled();
             return;
         }
 
-        if (@event is InputEventKey keyEvent
-            && keyEvent.Pressed && !keyEvent.Echo && keyEvent.Keycode == Key.R)
+        if (@event is InputEventKey keyEvent && keyEvent.Pressed && !keyEvent.Echo)
         {
-            ReloadPistol();
-            GetViewport().SetInputAsHandled();
-            return;
+            if (keyEvent.Keycode == Key.R)
+            {
+                ReloadEquippedWeapon();
+                GetViewport().SetInputAsHandled();
+                return;
+            }
+            int weaponIndex = keyEvent.Keycode switch { Key.Key1 => 0, Key.Key2 => 1, Key.Key3 => 2, Key.Key4 => 3, _ => -1 };
+            if (weaponIndex >= 0)
+            {
+                EquipWeapon(weaponIndex);
+                GetViewport().SetInputAsHandled();
+                return;
+            }
         }
 
         if (@event is InputEventKey interactEvent
@@ -415,15 +433,22 @@ public partial class PlayerController : CharacterBody2D
                 MoveSpeed *= 1.08f;
                 break;
             case "damage":
-                ShotDamage *= 1.10f;
+                if (_equippedWeapon != null)
+                    _equippedWeapon.Damage *= 1.10f;
                 break;
             case "magazine":
-                MagazineSize += 2;
-                _ammoInMagazine += 2;
-                UpdateAmmoLabel();
+                if (_equippedWeapon != null)
+                {
+                    _equippedWeapon.MagazineSize += 2;
+                    MagazineSize = _equippedWeapon.MagazineSize;
+                    Vector2I ammo = _weaponAmmo[_equippedWeapon.WeaponId];
+                    _weaponAmmo[_equippedWeapon.WeaponId] = new Vector2I(ammo.X + 2, ammo.Y);
+                    UpdateAmmoLabel();
+                }
                 break;
             case "reload":
-                ReloadDuration = Mathf.Max(0.25f, ReloadDuration * 0.85f);
+                if (_equippedWeapon != null)
+                    _equippedWeapon.ReloadDuration = Mathf.Max(0.25f, _equippedWeapon.ReloadDuration * 0.85f);
                 break;
         }
     }
@@ -449,7 +474,10 @@ public partial class PlayerController : CharacterBody2D
         if (amount <= 0 || _isDead)
             return;
 
-        _reserveAmmo += amount;
+        if (_equippedWeapon == null)
+            return;
+        Vector2I ammo = _weaponAmmo[_equippedWeapon.WeaponId];
+        _weaponAmmo[_equippedWeapon.WeaponId] = new Vector2I(ammo.X, ammo.Y + amount);
         UpdateAmmoLabel();
     }
 
@@ -517,23 +545,74 @@ public partial class PlayerController : CharacterBody2D
 
         UpdateNearbyInteractable();
     }
-    private void FirePistol()
+    private void InitializeWeaponLoadout()
     {
-        if (_isReloading)
+        string[] paths =
+        {
+            "res://Resources/Weapons/ServicePistol.tres",
+            "res://Resources/Weapons/ViperSMG.tres",
+            "res://Resources/Weapons/BreacherShotgun.tres",
+            "res://Resources/Weapons/IronRatSMG.tres"
+        };
+
+        foreach (string path in paths)
+        {
+            WeaponDefinition? definition = ResourceLoader.Load<WeaponDefinition>(path);
+            if (definition == null)
+            {
+                GD.PushError($"Unable to load weapon definition: {path}");
+                continue;
+            }
+            _weaponLoadout.Add(definition);
+            _weaponAmmo[definition.WeaponId] = new Vector2I(definition.MagazineSize, definition.StartingReserveAmmo);
+        }
+
+        if (_weaponLoadout.Count > 0)
+            EquipWeapon(0);
+    }
+
+    private void EquipWeapon(int index)
+    {
+        if (_isReloading || index < 0 || index >= _weaponLoadout.Count)
+            return;
+
+        _equippedWeaponIndex = index;
+        _equippedWeapon = _weaponLoadout[index];
+        MagazineSize = _equippedWeapon.MagazineSize;
+        ShotDamage = _equippedWeapon.Damage;
+        ShotInterval = _equippedWeapon.FireInterval;
+        ReloadDuration = _equippedWeapon.ReloadDuration;
+
+        Vector2[] silhouette = new Vector2[_equippedWeapon.ModelSilhouette.Count];
+        for (int i = 0; i < silhouette.Length; i++)
+            silhouette[i] = _equippedWeapon.ModelSilhouette[i];
+        if (silhouette.Length >= 3)
+            _weaponVisual.Polygon = silhouette;
+        _weaponVisual.Color = _equippedWeapon.ModelColor;
+        _weaponVisual.Scale = Vector2.One * _equippedWeapon.ModelScale;
+        _nextShotTime = 0;
+        UpdateWeaponLabel();
+        UpdateAmmoLabel();
+    }
+
+    private void FireEquippedWeapon()
+    {
+        if (_isReloading || _equippedWeapon == null)
             return;
 
         ulong now = Time.GetTicksMsec();
         if (now < _nextShotTime)
             return;
 
-        if (_ammoInMagazine <= 0)
+        Vector2I ammo = _weaponAmmo[_equippedWeapon.WeaponId];
+        if (ammo.X <= 0)
         {
             UpdateAmmoLabel("EMPTY - PRESS R");
             return;
         }
 
-        _nextShotTime = now + (ulong)(ShotInterval * 1000.0f);
-        _ammoInMagazine--;
+        _nextShotTime = now + (ulong)(_equippedWeapon.FireInterval * 1000.0f);
+        _weaponAmmo[_equippedWeapon.WeaponId] = new Vector2I(ammo.X - 1, ammo.Y);
         _shotRay.ForceRaycastUpdate();
 
         Vector2 tracerEnd = _shotRay.TargetPosition;
@@ -541,14 +620,47 @@ public partial class PlayerController : CharacterBody2D
         {
             Vector2 hitPosition = _shotRay.GetCollisionPoint();
             tracerEnd = _aimPivot.ToLocal(hitPosition);
-
             GodotObject collider = _shotRay.GetCollider();
             if (collider is Node hitNode && hitNode.HasMethod("TakeDamage"))
-                hitNode.Call("TakeDamage", ShotDamage);
+                hitNode.Call("TakeDamage", _equippedWeapon.Damage);
         }
 
         ShowShotTracer(tracerEnd);
         UpdateAmmoLabel();
+    }
+
+    private async void ReloadEquippedWeapon()
+    {
+        if (_isReloading || _equippedWeapon == null)
+            return;
+
+        Vector2I ammo = _weaponAmmo[_equippedWeapon.WeaponId];
+        if (ammo.X >= _equippedWeapon.MagazineSize || ammo.Y <= 0)
+            return;
+
+        _isReloading = true;
+        UpdateAmmoLabel("RELOADING...");
+        SceneTreeTimer timer = GetTree().CreateTimer(_equippedWeapon.ReloadDuration);
+        await ToSignal(timer, SceneTreeTimer.SignalName.Timeout);
+
+        if (!IsInsideTree() || _equippedWeapon == null)
+            return;
+        ammo = _weaponAmmo[_equippedWeapon.WeaponId];
+        int needed = _equippedWeapon.MagazineSize - ammo.X;
+        int loaded = Math.Min(needed, ammo.Y);
+        _weaponAmmo[_equippedWeapon.WeaponId] = new Vector2I(ammo.X + loaded, ammo.Y - loaded);
+        _isReloading = false;
+        UpdateAmmoLabel();
+    }
+
+    private void UpdateWeaponLabel()
+    {
+        if (_equippedWeapon == null)
+        {
+            _weaponLabel.Text = "NO WEAPON";
+            return;
+        }
+        _weaponLabel.Text = $"{_equippedWeapon.DisplayName.ToUpperInvariant()}  |  {_equippedWeapon.GetRarityName()}  |  [{_equippedWeaponIndex + 1}]";
     }
 
     private void ShowShotTracer(Vector2 endPoint)
@@ -559,24 +671,6 @@ public partial class PlayerController : CharacterBody2D
         _shotTracer.Visible = true;
         SceneTreeTimer timer = GetTree().CreateTimer(0.075);
         timer.Timeout += () => _shotTracer.Visible = false;
-    }
-
-    private async void ReloadPistol()
-    {
-        if (_isReloading || _ammoInMagazine >= MagazineSize || _reserveAmmo <= 0)
-            return;
-
-        _isReloading = true;
-        UpdateAmmoLabel("RELOADING...");
-        SceneTreeTimer timer = GetTree().CreateTimer(ReloadDuration);
-        await ToSignal(timer, SceneTreeTimer.SignalName.Timeout);
-
-        int needed = MagazineSize - _ammoInMagazine;
-        int loaded = Math.Min(needed, _reserveAmmo);
-        _ammoInMagazine += loaded;
-        _reserveAmmo -= loaded;
-        _isReloading = false;
-        UpdateAmmoLabel();
     }
 
     private void UpdateStaminaLabel()
@@ -607,8 +701,17 @@ public partial class PlayerController : CharacterBody2D
 
     private void UpdateAmmoLabel(string status = "")
     {
-        _ammoLabel.Text = string.IsNullOrEmpty(status)
-            ? $"PISTOL   {_ammoInMagazine:00} / {_reserveAmmo:00}"
-            : status;
+        if (!string.IsNullOrEmpty(status))
+        {
+            _ammoLabel.Text = status;
+            return;
+        }
+        if (_equippedWeapon == null)
+        {
+            _ammoLabel.Text = "NO AMMO";
+            return;
+        }
+        Vector2I ammo = _weaponAmmo[_equippedWeapon.WeaponId];
+        _ammoLabel.Text = $"AMMO   {ammo.X:00} / {ammo.Y:00}";
     }
 }
