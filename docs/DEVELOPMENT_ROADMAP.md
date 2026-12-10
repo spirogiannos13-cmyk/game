@@ -22,11 +22,13 @@ This roadmap describes the intended sequence for Last Night – Survival. Each s
 - [x] Add simple building footprints and collision.
 - [x] Add a small number of abandoned-city props with collision.
 - [x] Set explicit top-down collision layers and floating movement mode.
-- [x] Add cyberpunk-inspired neon signage and detailed street barricades/obstacles.
+- [x] Add cyberpunk-inspired street barricades and industrial props.
+- [x] Configure dedicated convex building collision polygons and matching player/world collision layers.
+- [x] Add differentiated rooftop silhouettes, skylights, HVAC equipment, signage, worn road markings, and street surface detail.
 - [ ] Add interactable objects.
 - [ ] Add district transition and map boundaries.
 
-The first city-block implementation was merged in PR #3. This follow-up adds explicit collision configuration, more detailed original neon-noir/cyberpunk-inspired street obstacles, and visual accents. These are still greybox shapes, not final art assets or dynamic lighting.
+The first city-block implementation was merged in PR #3. This follow-up adds explicit collision configuration, more detailed original neon-noir/cyberpunk-inspired street obstacles, and visual accents. The art pass remains native Godot geometry; it is a more detailed greybox and not final painted art or dynamic lighting.
 
 ## Stage 3 – Combat prototype
 - Melee and firearm interfaces.

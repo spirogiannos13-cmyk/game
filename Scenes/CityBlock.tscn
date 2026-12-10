@@ -25,32 +25,32 @@ color = Color(0.045, 0.055, 0.075, 1)
 polygon = PackedVector2Array(-1200, -800, 1200, -800, 1200, 800, -1200, 800)
 
 [node name="NorthSidewalk" type="Polygon2D" parent="."]
-color = Color(0.16, 0.19, 0.23, 1)
+color = Color(0.17, 0.19, 0.21, 1)
 polygon = PackedVector2Array(-1200, -260, 1200, -260, 1200, -170, -1200, -170)
 
 [node name="SouthSidewalk" type="Polygon2D" parent="."]
-color = Color(0.29, 0.31, 0.3, 1)
+color = Color(0.17, 0.19, 0.21, 1)
 polygon = PackedVector2Array(-1200, 170, 1200, 170, 1200, 260, -1200, 260)
 
 [node name="NorthCurb" type="Polygon2D" parent="."]
-color = Color(0.08, 0.82, 0.78, 1)
+color = Color(0.36, 0.39, 0.40, 1)
 polygon = PackedVector2Array(-1200, -270, 1200, -270, 1200, -258, -1200, -258)
 
 [node name="SouthCurb" type="Polygon2D" parent="."]
-color = Color(0.48, 0.49, 0.45, 1)
+color = Color(0.36, 0.39, 0.40, 1)
 polygon = PackedVector2Array(-1200, 258, 1200, 258, 1200, 270, -1200, 270)
 
 [node name="CenterLine" type="Polygon2D" parent="."]
-color = Color(0.95, 0.16, 0.52, 0.9)
-polygon = PackedVector2Array(-1150, -5, 1150, -5, 1150, 5, -1150, 5)
+color = Color(0.58, 0.48, 0.30, 0.72)
+polygon = PackedVector2Array(-1150, -3, -950, -3, -950, 3, -1150, 3)
 
 [node name="CrosswalkNorth" type="Polygon2D" parent="."]
-color = Color(0.08, 0.82, 0.78, 0.8)
-polygon = PackedVector2Array(-360, -150, -235, -150, -235, -35, -360, -35)
+color = Color(0.52, 0.55, 0.55, 0.55)
+polygon = PackedVector2Array(-360, -150, -345, -150, -345, -35, -360, -35)
 
 [node name="CrosswalkSouth" type="Polygon2D" parent="."]
-color = Color(0.72, 0.74, 0.7, 0.65)
-polygon = PackedVector2Array(-360, 35, -235, 35, -235, 150, -360, 150)
+color = Color(0.52, 0.55, 0.55, 0.55)
+polygon = PackedVector2Array(-360, 35, -345, 35, -345, 150, -360, 150)
 
 [node name="NorthWestBuildingShadow" type="Polygon2D" parent="."]
 position = Vector2(-790, -515)
@@ -70,8 +70,9 @@ polygon = PackedVector2Array(-240, -150, 240, -150, 240, 150, -240, 150)
 color = Color(0.12, 0.16, 0.22, 1)
 polygon = PackedVector2Array(-205, -120, 205, -120, 205, 120, -205, 120)
 
-[node name="Collision" type="CollisionShape2D" parent="NorthWestBuilding"]
-shape = SubResource("RectangleShape2D_building")
+[node name="Collision" type="CollisionPolygon2D" parent="NorthWestBuilding"]
+polygon = PackedVector2Array(-252, -162, 252, -162, 252, 162, -252, 162)
+disabled = false
 
 [node name="NorthEastBuildingShadow" type="Polygon2D" parent="."]
 position = Vector2(810, -515)
@@ -91,8 +92,9 @@ polygon = PackedVector2Array(-240, -150, 240, -150, 240, 150, -240, 150)
 color = Color(0.17, 0.12, 0.22, 1)
 polygon = PackedVector2Array(-205, -120, 205, -120, 205, 120, -205, 120)
 
-[node name="Collision" type="CollisionShape2D" parent="NorthEastBuilding"]
-shape = SubResource("RectangleShape2D_building")
+[node name="Collision" type="CollisionPolygon2D" parent="NorthEastBuilding"]
+polygon = PackedVector2Array(-252, -162, 252, -162, 252, 162, -252, 162)
+disabled = false
 
 [node name="SouthWestBuildingShadow" type="Polygon2D" parent="."]
 position = Vector2(-790, 515)
@@ -112,8 +114,9 @@ polygon = PackedVector2Array(-240, -150, 240, -150, 240, 150, -240, 150)
 color = Color(0.10, 0.19, 0.22, 1)
 polygon = PackedVector2Array(-205, -120, 205, -120, 205, 120, -205, 120)
 
-[node name="Collision" type="CollisionShape2D" parent="SouthWestBuilding"]
-shape = SubResource("RectangleShape2D_building")
+[node name="Collision" type="CollisionPolygon2D" parent="SouthWestBuilding"]
+polygon = PackedVector2Array(-252, -162, 252, -162, 252, 162, -252, 162)
+disabled = false
 
 [node name="SouthEastBuildingShadow" type="Polygon2D" parent="."]
 position = Vector2(810, 515)
@@ -133,8 +136,9 @@ polygon = PackedVector2Array(-240, -150, 240, -150, 240, 150, -240, 150)
 color = Color(0.22, 0.10, 0.19, 1)
 polygon = PackedVector2Array(-205, -120, 205, -120, 205, 120, -205, 120)
 
-[node name="Collision" type="CollisionShape2D" parent="SouthEastBuilding"]
-shape = SubResource("RectangleShape2D_building")
+[node name="Collision" type="CollisionPolygon2D" parent="SouthEastBuilding"]
+polygon = PackedVector2Array(-252, -162, 252, -162, 252, 162, -252, 162)
+disabled = false
 
 [node name="NorthWestDumpster" type="StaticBody2D" parent="."]
 collision_layer = 1
@@ -296,3 +300,268 @@ polygon = PackedVector2Array(-13, -3, 13, -3, 13, 3, -13, 3)
 
 [node name="Collision" type="CollisionShape2D" parent="BollardSouth"]
 shape = SubResource("CircleShape2D_bollard")
+
+[node name="NorthWestRoofRim" type="Polygon2D" parent="NorthWestBuilding"]
+color = Color(0.25, 0.29, 0.34, 1)
+polygon = PackedVector2Array(-220, -136, 220, -136, 220, -124, -220, -124, -220, 124, 220, 124, 220, 136, -220, 136)
+
+[node name="NorthWestRoofDeck" type="Polygon2D" parent="NorthWestBuilding"]
+color = Color(0.095, 0.12, 0.16, 1)
+polygon = PackedVector2Array(-184, -100, 184, -100, 184, 100, -184, 100)
+
+[node name="NorthWestSkylight" type="Polygon2D" parent="NorthWestBuilding"]
+position = Vector2(-92, -30)
+color = Color(0.035, 0.19, 0.23, 1)
+polygon = PackedVector2Array(-48, -30, 48, -30, 48, 30, -48, 30)
+
+[node name="NorthWestSkylightFrame" type="Polygon2D" parent="NorthWestBuilding"]
+position = Vector2(-92, -30)
+color = Color(0.31, 0.37, 0.39, 1)
+polygon = PackedVector2Array(-52, -34, 52, -34, 52, -29, -52, -29, -52, 29, 52, 29, 52, 34, -52, 34)
+
+[node name="NorthWestHVAC" type="Polygon2D" parent="NorthWestBuilding"]
+position = Vector2(82, 44)
+color = Color(0.25, 0.29, 0.32, 1)
+polygon = PackedVector2Array(-54, -34, 54, -34, 54, 34, -54, 34)
+
+[node name="NorthWestHVACGrille" type="Polygon2D" parent="NorthWestBuilding"]
+position = Vector2(82, 44)
+color = Color(0.075, 0.09, 0.11, 1)
+polygon = PackedVector2Array(-42, -23, 42, -23, 42, 23, -42, 23)
+
+[node name="NorthWestServiceDoor" type="Polygon2D" parent="NorthWestBuilding"]
+position = Vector2(145, 0)
+color = Color(0.035, 0.045, 0.06, 1)
+polygon = PackedVector2Array(-8, -24, 8, -24, 8, 24, -8, 24)
+
+[node name="NorthWestSignPanel" type="Polygon2D" parent="NorthWestBuilding"]
+position = Vector2(-5, -111)
+color = Color(0.035, 0.045, 0.07, 1)
+polygon = PackedVector2Array(-82, -16, 82, -16, 82, 16, -82, 16)
+
+[node name="NorthWestSignGlow" type="Polygon2D" parent="NorthWestBuilding"]
+position = Vector2(-5, -111)
+color = Color(0.82, 0.23, 0.39, 1)
+polygon = PackedVector2Array(-57, -3, 57, -3, 57, 3, -57, 3)
+
+[node name="NorthEastRoofRim" type="Polygon2D" parent="NorthEastBuilding"]
+color = Color(0.31, 0.27, 0.35, 1)
+polygon = PackedVector2Array(-220, -136, 220, -136, 220, -124, -220, -124, -220, 124, 220, 124, 220, 136, -220, 136)
+
+[node name="NorthEastRoofDeck" type="Polygon2D" parent="NorthEastBuilding"]
+color = Color(0.12, 0.095, 0.15, 1)
+polygon = PackedVector2Array(-184, -100, 184, -100, 184, 100, -184, 100)
+
+[node name="NorthEastWaterTank" type="Polygon2D" parent="NorthEastBuilding"]
+position = Vector2(96, -22)
+color = Color(0.28, 0.25, 0.30, 1)
+polygon = PackedVector2Array(-35, -39, 35, -39, 35, 39, -35, 39)
+
+[node name="NorthEastWaterTankTop" type="Polygon2D" parent="NorthEastBuilding"]
+position = Vector2(96, -22)
+color = Color(0.40, 0.36, 0.40, 1)
+polygon = PackedVector2Array(-27, -31, 27, -31, 27, 31, -27, 31)
+
+[node name="NorthEastVentA" type="Polygon2D" parent="NorthEastBuilding"]
+position = Vector2(-88, 42)
+color = Color(0.31, 0.33, 0.35, 1)
+polygon = PackedVector2Array(-46, -22, 46, -22, 46, 22, -46, 22)
+
+[node name="NorthEastVentB" type="Polygon2D" parent="NorthEastBuilding"]
+position = Vector2(-88, 42)
+color = Color(0.075, 0.085, 0.10, 1)
+polygon = PackedVector2Array(-36, -13, 36, -13, 36, 13, -36, 13)
+
+[node name="NorthEastSignPanel" type="Polygon2D" parent="NorthEastBuilding"]
+position = Vector2(0, -111)
+color = Color(0.045, 0.04, 0.07, 1)
+polygon = PackedVector2Array(-88, -16, 88, -16, 88, 16, -88, 16)
+
+[node name="NorthEastSignGlow" type="Polygon2D" parent="NorthEastBuilding"]
+position = Vector2(0, -111)
+color = Color(0.12, 0.70, 0.68, 1)
+polygon = PackedVector2Array(-62, -3, 62, -3, 62, 3, -62, 3)
+
+[node name="SouthWestRoofRim" type="Polygon2D" parent="SouthWestBuilding"]
+color = Color(0.24, 0.30, 0.32, 1)
+polygon = PackedVector2Array(-220, -136, 220, -136, 220, -124, -220, -124, -220, 124, 220, 124, 220, 136, -220, 136)
+
+[node name="SouthWestRoofDeck" type="Polygon2D" parent="SouthWestBuilding"]
+color = Color(0.08, 0.14, 0.16, 1)
+polygon = PackedVector2Array(-184, -100, 184, -100, 184, 100, -184, 100)
+
+[node name="SouthWestSolarArray" type="Polygon2D" parent="SouthWestBuilding"]
+position = Vector2(-75, -24)
+color = Color(0.035, 0.11, 0.16, 1)
+polygon = PackedVector2Array(-72, -36, 72, -36, 72, 36, -72, 36)
+
+[node name="SouthWestSolarGridHorizontal" type="Polygon2D" parent="SouthWestBuilding"]
+position = Vector2(-75, -24)
+color = Color(0.18, 0.42, 0.48, 1)
+polygon = PackedVector2Array(-68, -2, 68, -2, 68, 2, -68, 2)
+
+[node name="SouthWestSolarGridVertical" type="Polygon2D" parent="SouthWestBuilding"]
+position = Vector2(-75, -24)
+color = Color(0.18, 0.42, 0.48, 1)
+polygon = PackedVector2Array(-2, -32, 2, -32, 2, 32, -2, 32)
+
+[node name="SouthWestGenerator" type="Polygon2D" parent="SouthWestBuilding"]
+position = Vector2(95, 43)
+color = Color(0.28, 0.31, 0.31, 1)
+polygon = PackedVector2Array(-46, -30, 46, -30, 46, 30, -46, 30)
+
+[node name="SouthWestGeneratorGrille" type="Polygon2D" parent="SouthWestBuilding"]
+position = Vector2(95, 43)
+color = Color(0.07, 0.09, 0.10, 1)
+polygon = PackedVector2Array(-34, -18, 34, -18, 34, 18, -34, 18)
+
+[node name="SouthWestSignPanel" type="Polygon2D" parent="SouthWestBuilding"]
+position = Vector2(0, -111)
+color = Color(0.035, 0.055, 0.07, 1)
+polygon = PackedVector2Array(-68, -16, 68, -16, 68, 16, -68, 16)
+
+[node name="SouthWestSignGlow" type="Polygon2D" parent="SouthWestBuilding"]
+position = Vector2(0, -111)
+color = Color(0.12, 0.70, 0.68, 1)
+polygon = PackedVector2Array(-48, -3, 48, -3, 48, 3, -48, 3)
+
+[node name="SouthEastRoofRim" type="Polygon2D" parent="SouthEastBuilding"]
+color = Color(0.34, 0.25, 0.32, 1)
+polygon = PackedVector2Array(-220, -136, 220, -136, 220, -124, -220, -124, -220, 124, 220, 124, 220, 136, -220, 136)
+
+[node name="SouthEastRoofDeck" type="Polygon2D" parent="SouthEastBuilding"]
+color = Color(0.15, 0.085, 0.14, 1)
+polygon = PackedVector2Array(-184, -100, 184, -100, 184, 100, -184, 100)
+
+[node name="SouthEastAtrium" type="Polygon2D" parent="SouthEastBuilding"]
+position = Vector2(-76, -25)
+color = Color(0.035, 0.12, 0.16, 1)
+polygon = PackedVector2Array(-55, -34, 55, -34, 55, 34, -55, 34)
+
+[node name="SouthEastAtriumReflection" type="Polygon2D" parent="SouthEastBuilding"]
+position = Vector2(-76, -25)
+color = Color(0.10, 0.28, 0.32, 0.8)
+polygon = PackedVector2Array(-46, -26, 46, -26, 46, -20, -46, -20)
+
+[node name="SouthEastRoofAccess" type="Polygon2D" parent="SouthEastBuilding"]
+position = Vector2(93, 42)
+color = Color(0.30, 0.25, 0.29, 1)
+polygon = PackedVector2Array(-38, -32, 38, -32, 38, 32, -38, 32)
+
+[node name="SouthEastRoofAccessDoor" type="Polygon2D" parent="SouthEastBuilding"]
+position = Vector2(93, 42)
+color = Color(0.055, 0.045, 0.07, 1)
+polygon = PackedVector2Array(-27, -22, 27, -22, 27, 22, -27, 22)
+
+[node name="SouthEastSignPanel" type="Polygon2D" parent="SouthEastBuilding"]
+position = Vector2(0, -111)
+color = Color(0.06, 0.035, 0.065, 1)
+polygon = PackedVector2Array(-82, -16, 82, -16, 82, 16, -82, 16)
+
+[node name="SouthEastSignGlow" type="Polygon2D" parent="SouthEastBuilding"]
+position = Vector2(0, -111)
+color = Color(0.82, 0.23, 0.39, 1)
+polygon = PackedVector2Array(-57, -3, 57, -3, 57, 3, -57, 3)
+
+[node name="RoadLaneDash02" type="Polygon2D" parent="."]
+position = Vector2(-650, 0)
+color = Color(0.58, 0.48, 0.30, 0.72)
+polygon = PackedVector2Array(-70, -3, 70, -3, 70, 3, -70, 3)
+
+[node name="RoadLaneDash03" type="Polygon2D" parent="."]
+position = Vector2(-350, 0)
+color = Color(0.58, 0.48, 0.30, 0.72)
+polygon = PackedVector2Array(-70, -3, 70, -3, 70, 3, -70, 3)
+
+[node name="RoadLaneDash04" type="Polygon2D" parent="."]
+position = Vector2(-50, 0)
+color = Color(0.58, 0.48, 0.30, 0.72)
+polygon = PackedVector2Array(-70, -3, 70, -3, 70, 3, -70, 3)
+
+[node name="RoadLaneDash05" type="Polygon2D" parent="."]
+position = Vector2(250, 0)
+color = Color(0.58, 0.48, 0.30, 0.72)
+polygon = PackedVector2Array(-70, -3, 70, -3, 70, 3, -70, 3)
+
+[node name="RoadLaneDash06" type="Polygon2D" parent="."]
+position = Vector2(550, 0)
+color = Color(0.58, 0.48, 0.30, 0.72)
+polygon = PackedVector2Array(-70, -3, 70, -3, 70, 3, -70, 3)
+
+[node name="RoadLaneDash07" type="Polygon2D" parent="."]
+position = Vector2(850, 0)
+color = Color(0.58, 0.48, 0.30, 0.72)
+polygon = PackedVector2Array(-70, -3, 70, -3, 70, 3, -70, 3)
+
+[node name="PavementJointNorthA" type="Polygon2D" parent="."]
+color = Color(0.08, 0.095, 0.11, 1)
+polygon = PackedVector2Array(-850, -245, 850, -245, 850, -242, -850, -242)
+
+[node name="PavementJointSouthA" type="Polygon2D" parent="."]
+color = Color(0.08, 0.095, 0.11, 1)
+polygon = PackedVector2Array(-850, 242, 850, 242, 850, 245, -850, 245)
+
+[node name="StormDrain" type="Polygon2D" parent="."]
+position = Vector2(650, 235)
+color = Color(0.055, 0.065, 0.075, 1)
+polygon = PackedVector2Array(-48, -12, 48, -12, 48, 12, -48, 12)
+
+[node name="StormDrainSlots" type="Polygon2D" parent="."]
+position = Vector2(650, 235)
+color = Color(0.26, 0.29, 0.30, 1)
+polygon = PackedVector2Array(-38, -5, 38, -5, 38, -2, -38, -2, -38, 3, 38, 3, 38, 5, -38, 5)
+
+[node name="RoadPuddle" type="Polygon2D" parent="."]
+position = Vector2(-710, 70)
+color = Color(0.055, 0.13, 0.16, 0.72)
+polygon = PackedVector2Array(-74, -12, -48, -22, 30, -18, 70, -3, 46, 16, -28, 18)
+
+[node name="RoadPuddleReflection" type="Polygon2D" parent="."]
+position = Vector2(-710, 70)
+color = Color(0.12, 0.31, 0.33, 0.55)
+polygon = PackedVector2Array(-36, -8, 15, -12, 48, -4, 8, 1)
+
+[node name="DebrisPile" type="Polygon2D" parent="."]
+position = Vector2(720, -80)
+color = Color(0.12, 0.13, 0.14, 1)
+polygon = PackedVector2Array(-24, -9, -5, -18, 18, -7, 27, 10, 4, 16, -19, 11)
+
+[node name="CrosswalkStripeA" type="Polygon2D" parent="."]
+position = Vector2(-350, -92)
+color = Color(0.58, 0.60, 0.59, 0.72)
+polygon = PackedVector2Array(-7, -48, 7, -48, 7, 48, -7, 48)
+
+[node name="CrosswalkStripeB" type="Polygon2D" parent="."]
+position = Vector2(-315, -92)
+color = Color(0.58, 0.60, 0.59, 0.72)
+polygon = PackedVector2Array(-7, -48, 7, -48, 7, 48, -7, 48)
+
+[node name="CrosswalkStripeC" type="Polygon2D" parent="."]
+position = Vector2(-280, -92)
+color = Color(0.58, 0.60, 0.59, 0.72)
+polygon = PackedVector2Array(-7, -48, 7, -48, 7, 48, -7, 48)
+
+[node name="CrosswalkStripeD" type="Polygon2D" parent="."]
+position = Vector2(-245, -92)
+color = Color(0.58, 0.60, 0.59, 0.72)
+polygon = PackedVector2Array(-7, -48, 7, -48, 7, 48, -7, 48)
+
+[node name="CrosswalkStripeE" type="Polygon2D" parent="."]
+position = Vector2(-350, 92)
+color = Color(0.58, 0.60, 0.59, 0.72)
+polygon = PackedVector2Array(-7, -48, 7, -48, 7, 48, -7, 48)
+
+[node name="CrosswalkStripeF" type="Polygon2D" parent="."]
+position = Vector2(-315, 92)
+color = Color(0.58, 0.60, 0.59, 0.72)
+polygon = PackedVector2Array(-7, -48, 7, -48, 7, 48, -7, 48)
+
+[node name="CrosswalkStripeG" type="Polygon2D" parent="."]
+position = Vector2(-280, 92)
+color = Color(0.58, 0.60, 0.59, 0.72)
+polygon = PackedVector2Array(-7, -48, 7, -48, 7, 48, -7, 48)
+
+[node name="CrosswalkStripeH" type="Polygon2D" parent="."]
+position = Vector2(-245, 92)
+color = Color(0.58, 0.60, 0.59, 0.72)
+polygon = PackedVector2Array(-7, -48, 7, -48, 7, 48, -7, 48)
