@@ -5,16 +5,18 @@ This roadmap describes the intended sequence for Last Night – Survival. Each s
 ## Stage 0 – Project foundation
 - [x] Confirm core game direction and technical choices.
 - [ ] Add project README, GDD, roadmap, and ignore rules.
-- [ ] Confirm Godot 4 .NET version and matching .NET SDK.
-- [ ] Create the minimal Godot .NET project scaffold in a later PR.
+- [x] Confirm Godot 4.7.2 .NET and the .NET 8 (net8.0) target framework.
+- [x] Add the minimal Godot .NET project scaffold.
 - [ ] Verify the project opens and builds in the agreed Visual Studio setup.
 
 ## Stage 1 – Player prototype
-- Player movement (WASD).
-- Mouse aiming and facing.
-- Camera follow and world bounds.
-- Collision and animation placeholders.
-- Basic test scene.
+- [x] Add WASD movement and mouse-directed facing.
+- [x] Add a smoothed camera follow.
+- [x] Add player collision and a bounded test arena.
+- [ ] Add animation placeholders.
+- [ ] Validate the prototype locally after PR merge.
+
+The implementation is submitted in PR #2; the checked items describe what the PR adds and remain subject to local smoke testing.
 
 ## Stage 2 – World prototype
 - Tile/world rendering approach.
