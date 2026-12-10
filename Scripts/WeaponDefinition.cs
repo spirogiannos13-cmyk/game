@@ -2,6 +2,7 @@ using Godot;
 
 public enum WeaponRarity { Common, Uncommon, Rare, Epic, Legendary }
 public enum WeaponArchetype { Pistol, SubmachineGun, Shotgun, Rifle }
+public enum WeaponModelShape { ServicePistol, ViperSmg, BreacherShotgun, IronRatSmg }
 
 [GlobalClass]
 public partial class WeaponDefinition : Resource
@@ -22,7 +23,7 @@ public partial class WeaponDefinition : Resource
     [Export] public float StaggerPower { get; set; } = 1.0f;
     [Export] public float CloseRangeDamageMultiplier { get; set; } = 1.0f;
     [ExportGroup("Model Identity")]
-    [Export] public Vector2[] ModelSilhouette { get; set; } = System.Array.Empty<Vector2>();
+    [Export] public WeaponModelShape ModelShape { get; set; } = WeaponModelShape.ServicePistol;
     [Export] public Color ModelColor { get; set; } = new(0.12f, 0.14f, 0.15f, 1.0f);
     [Export] public float ModelScale { get; set; } = 1.0f;
 
