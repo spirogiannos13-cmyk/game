@@ -91,3 +91,21 @@ offset_bottom = 154.0
 theme_override_colors/font_color = Color(0.35, 0.92, 0.82, 1)
 theme_override_font_sizes/font_size = 20
 text = "STAMINA   100 / 100"
+
+[node name="LevelLabel" type="Label" parent="CombatHud"]
+offset_left = 28.0
+offset_top = 160.0
+offset_right = 370.0
+offset_bottom = 188.0
+theme_override_colors/font_color = Color(0.35, 0.92, 0.82, 1)
+theme_override_font_sizes/font_size = 19
+text = "LEVEL 01"
+
+[node name="ExperienceLabel" type="Label" parent="CombatHud"]
+offset_left = 28.0
+offset_top = 190.0
+offset_right = 370.0
+offset_bottom = 214.0
+theme_override_colors/font_color = Color(0.94, 0.78, 0.48, 1)
+theme_override_font_sizes/font_size = 16
+text = "XP  000 / 100"
