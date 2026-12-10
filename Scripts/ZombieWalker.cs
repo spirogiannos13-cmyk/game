@@ -38,7 +38,7 @@ public partial class ZombieWalker : CharacterBody2D
 
     public override void _PhysicsProcess(double delta)
     {
-        if (_isDead || !IsInstanceValid(_player) || _player.IsDead)
+        if (_isDead || _player == null || !GodotObject.IsInstanceValid(_player) || _player.IsDead)
         {
             Velocity = Vector2.Zero;
             return;
@@ -105,7 +105,7 @@ public partial class ZombieWalker : CharacterBody2D
     private void TryAttack()
     {
         ulong now = Time.GetTicksMsec();
-        if (now < _nextAttackTime || !IsInstanceValid(_player))
+        if (now < _nextAttackTime || _player == null || !GodotObject.IsInstanceValid(_player))
             return;
 
         _nextAttackTime = now + (ulong)(AttackCooldown * 1000.0f);
