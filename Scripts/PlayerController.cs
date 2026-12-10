@@ -31,6 +31,7 @@ public partial class PlayerController : CharacterBody2D
     private int _level = 1;
     private int _experience;
     private int _experienceToNextLevel = 100;
+    private float _levelUpNoticeTimer;
     private float _stamina;
     private float _staminaRecoveryTimer;
     private bool _isExhausted;
@@ -110,6 +111,12 @@ public partial class PlayerController : CharacterBody2D
             _aimPivot.GlobalRotation = directionToMouse.Angle();
 
         UpdateNearbyInteractable();
+        if (_levelUpNoticeTimer > 0.0f)
+        {
+            _levelUpNoticeTimer = Mathf.Max(0.0f, _levelUpNoticeTimer - (float)delta);
+            if (_levelUpNoticeTimer <= 0.0f)
+                UpdateExperienceHud();
+        }
     }
 
     public override void _Input(InputEvent @event)
@@ -177,6 +184,7 @@ public partial class PlayerController : CharacterBody2D
             _experience -= _experienceToNextLevel;
             _level++;
             _experienceToNextLevel = CalculateExperienceRequirement(_level);
+            _levelUpNoticeTimer = 2.5f;
             _levelLabel.Text = $"LEVEL {_level}  -  LEVEL UP!";
             _levelLabel.AddThemeColorOverride("font_color", new Color(1.0f, 0.78f, 0.35f, 1.0f));
         }
@@ -191,8 +199,11 @@ public partial class PlayerController : CharacterBody2D
 
     private void UpdateExperienceHud()
     {
-        if (_levelLabel.Text == "" || !_levelLabel.Text.Contains("LEVEL UP!"))
+        if (_levelUpNoticeTimer <= 0.0f)
+        {
             _levelLabel.Text = $"LEVEL {_level:00}";
+            _levelLabel.AddThemeColorOverride("font_color", new Color(0.35f, 0.92f, 0.82f, 1.0f));
+        }
 
         _experienceLabel.Text = $"XP  {_experience:000} / {_experienceToNextLevel:000}";
     }
