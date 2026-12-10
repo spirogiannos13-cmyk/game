@@ -22,7 +22,7 @@ public partial class WeaponDefinition : Resource
     [Export] public float StaggerPower { get; set; } = 1.0f;
     [Export] public float CloseRangeDamageMultiplier { get; set; } = 1.0f;
     [ExportGroup("Model Identity")]
-    [Export] public PackedVector2Array ModelSilhouette { get; set; } = new();
+    [Export] public Vector2[] ModelSilhouette { get; set; } = System.Array.Empty<Vector2>();
     [Export] public Color ModelColor { get; set; } = new(0.12f, 0.14f, 0.15f, 1.0f);
     [Export] public float ModelScale { get; set; } = 1.0f;
 
