@@ -19,7 +19,7 @@ A single-player 2D HD top-down zombie survival game for Windows PC.
 
 ## Project status
 
-**Player controller prototype submitted for review.** The current implementation includes a minimal Godot .NET project, a top-down player controller, mouse-directed facing, a smoothed camera, collision, and a simple test arena. Local validation in the repository clone is pending PR review and merge.
+**First city-block prototype submitted for review.** The current build includes the tested top-down player controller, mouse-directed facing, smoothed camera, collision, a bounded urban street block, building collision, sidewalks, road markings, simple abandoned-city props, and a more readable placeholder survivor silhouette.
 
 ## Development workflow
 
@@ -33,6 +33,6 @@ Do not commit directly to main.
 2. Install the .NET 8 SDK or newer. This project targets net8.0.
 3. Open this repository's project.godot file with Godot.
 4. Allow Godot to import the project and generate its C# solution files.
-5. Run dotnet build from the repository root to verify the C# project.
+5. Build the project in Godot or run `dotnet build` from the repository root.
 
-The first playable test scene is Scenes/Main.tscn.
+The main playable scene is `Scenes/Main.tscn`. The first city-block layout is defined in `Scenes/CityBlock.tscn`.

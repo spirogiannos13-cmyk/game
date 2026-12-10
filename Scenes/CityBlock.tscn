@@ -1,0 +1,155 @@
+[gd_scene load_steps=4 format=3]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_building"]
+size = Vector2(480, 300)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_prop"]
+size = Vector2(72, 42)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_car"]
+size = Vector2(150, 76)
+
+[node name="CityBlock" type="Node2D"]
+
+[node name="AsphaltBase" type="Polygon2D" parent="."]
+color = Color(0.105, 0.125, 0.13, 1)
+polygon = PackedVector2Array(-1200, -800, 1200, -800, 1200, 800, -1200, 800)
+
+[node name="NorthSidewalk" type="Polygon2D" parent="."]
+color = Color(0.29, 0.31, 0.3, 1)
+polygon = PackedVector2Array(-1200, -260, 1200, -260, 1200, -170, -1200, -170)
+
+[node name="SouthSidewalk" type="Polygon2D" parent="."]
+color = Color(0.29, 0.31, 0.3, 1)
+polygon = PackedVector2Array(-1200, 170, 1200, 170, 1200, 260, -1200, 260)
+
+[node name="NorthCurb" type="Polygon2D" parent="."]
+color = Color(0.48, 0.49, 0.45, 1)
+polygon = PackedVector2Array(-1200, -270, 1200, -270, 1200, -258, -1200, -258)
+
+[node name="SouthCurb" type="Polygon2D" parent="."]
+color = Color(0.48, 0.49, 0.45, 1)
+polygon = PackedVector2Array(-1200, 258, 1200, 258, 1200, 270, -1200, 270)
+
+[node name="CenterLine" type="Polygon2D" parent="."]
+color = Color(0.72, 0.66, 0.43, 0.8)
+polygon = PackedVector2Array(-1150, -5, 1150, -5, 1150, 5, -1150, 5)
+
+[node name="CrosswalkNorth" type="Polygon2D" parent="."]
+color = Color(0.72, 0.74, 0.7, 0.65)
+polygon = PackedVector2Array(-360, -150, -235, -150, -235, -35, -360, -35)
+
+[node name="CrosswalkSouth" type="Polygon2D" parent="."]
+color = Color(0.72, 0.74, 0.7, 0.65)
+polygon = PackedVector2Array(-360, 35, -235, 35, -235, 150, -360, 150)
+
+[node name="NorthWestBuildingShadow" type="Polygon2D" parent="."]
+position = Vector2(-790, -515)
+color = Color(0.035, 0.045, 0.05, 0.7)
+polygon = PackedVector2Array(-250, -160, 250, -160, 250, 160, -250, 160)
+
+[node name="NorthWestBuilding" type="StaticBody2D" parent="."]
+position = Vector2(-800, -530)
+
+[node name="Visual" type="Polygon2D" parent="NorthWestBuilding"]
+color = Color(0.24, 0.27, 0.27, 1)
+polygon = PackedVector2Array(-240, -150, 240, -150, 240, 150, -240, 150)
+
+[node name="RoofInset" type="Polygon2D" parent="NorthWestBuilding"]
+color = Color(0.31, 0.34, 0.33, 1)
+polygon = PackedVector2Array(-205, -120, 205, -120, 205, 120, -205, 120)
+
+[node name="Collision" type="CollisionShape2D" parent="NorthWestBuilding"]
+shape = SubResource("RectangleShape2D_building")
+
+[node name="NorthEastBuildingShadow" type="Polygon2D" parent="."]
+position = Vector2(810, -515)
+color = Color(0.035, 0.045, 0.05, 0.7)
+polygon = PackedVector2Array(-250, -160, 250, -160, 250, 160, -250, 160)
+
+[node name="NorthEastBuilding" type="StaticBody2D" parent="."]
+position = Vector2(800, -530)
+
+[node name="Visual" type="Polygon2D" parent="NorthEastBuilding"]
+color = Color(0.27, 0.25, 0.23, 1)
+polygon = PackedVector2Array(-240, -150, 240, -150, 240, 150, -240, 150)
+
+[node name="RoofInset" type="Polygon2D" parent="NorthEastBuilding"]
+color = Color(0.35, 0.32, 0.29, 1)
+polygon = PackedVector2Array(-205, -120, 205, -120, 205, 120, -205, 120)
+
+[node name="Collision" type="CollisionShape2D" parent="NorthEastBuilding"]
+shape = SubResource("RectangleShape2D_building")
+
+[node name="SouthWestBuildingShadow" type="Polygon2D" parent="."]
+position = Vector2(-790, 515)
+color = Color(0.035, 0.045, 0.05, 0.7)
+polygon = PackedVector2Array(-250, -160, 250, -160, 250, 160, -250, 160)
+
+[node name="SouthWestBuilding" type="StaticBody2D" parent="."]
+position = Vector2(-800, 530)
+
+[node name="Visual" type="Polygon2D" parent="SouthWestBuilding"]
+color = Color(0.25, 0.27, 0.25, 1)
+polygon = PackedVector2Array(-240, -150, 240, -150, 240, 150, -240, 150)
+
+[node name="RoofInset" type="Polygon2D" parent="SouthWestBuilding"]
+color = Color(0.33, 0.36, 0.32, 1)
+polygon = PackedVector2Array(-205, -120, 205, -120, 205, 120, -205, 120)
+
+[node name="Collision" type="CollisionShape2D" parent="SouthWestBuilding"]
+shape = SubResource("RectangleShape2D_building")
+
+[node name="SouthEastBuildingShadow" type="Polygon2D" parent="."]
+position = Vector2(810, 515)
+color = Color(0.035, 0.045, 0.05, 0.7)
+polygon = PackedVector2Array(-250, -160, 250, -160, 250, 160, -250, 160)
+
+[node name="SouthEastBuilding" type="StaticBody2D" parent="."]
+position = Vector2(800, 530)
+
+[node name="Visual" type="Polygon2D" parent="SouthEastBuilding"]
+color = Color(0.27, 0.24, 0.24, 1)
+polygon = PackedVector2Array(-240, -150, 240, -150, 240, 150, -240, 150)
+
+[node name="RoofInset" type="Polygon2D" parent="SouthEastBuilding"]
+color = Color(0.36, 0.31, 0.3, 1)
+polygon = PackedVector2Array(-205, -120, 205, -120, 205, 120, -205, 120)
+
+[node name="Collision" type="CollisionShape2D" parent="SouthEastBuilding"]
+shape = SubResource("RectangleShape2D_building")
+
+[node name="NorthWestDumpster" type="StaticBody2D" parent="."]
+position = Vector2(-480, -215)
+
+[node name="Visual" type="Polygon2D" parent="NorthWestDumpster"]
+color = Color(0.12, 0.22, 0.19, 1)
+polygon = PackedVector2Array(-36, -21, 36, -21, 36, 21, -36, 21)
+
+[node name="Collision" type="CollisionShape2D" parent="NorthWestDumpster"]
+shape = SubResource("RectangleShape2D_prop")
+
+[node name="SouthEastDumpster" type="StaticBody2D" parent="."]
+position = Vector2(470, 215)
+
+[node name="Visual" type="Polygon2D" parent="SouthEastDumpster"]
+color = Color(0.12, 0.22, 0.19, 1)
+polygon = PackedVector2Array(-36, -21, 36, -21, 36, 21, -36, 21)
+
+[node name="Collision" type="CollisionShape2D" parent="SouthEastDumpster"]
+shape = SubResource("RectangleShape2D_prop")
+
+[node name="AbandonedCar" type="StaticBody2D" parent="."]
+position = Vector2(480, -215)
+rotation = -0.08
+
+[node name="Visual" type="Polygon2D" parent="AbandonedCar"]
+color = Color(0.23, 0.25, 0.25, 1)
+polygon = PackedVector2Array(-75, -38, 75, -38, 75, 38, -75, 38)
+
+[node name="Windshield" type="Polygon2D" parent="AbandonedCar"]
+color = Color(0.1, 0.15, 0.17, 1)
+polygon = PackedVector2Array(-35, -29, 35, -29, 35, 29, -35, 29)
+
+[node name="Collision" type="CollisionShape2D" parent="AbandonedCar"]
+shape = SubResource("RectangleShape2D_car")
