@@ -31,10 +31,15 @@ This roadmap describes the intended sequence for Last Night – Survival. Each s
 The first city-block implementation was merged in PR #3. This follow-up adds explicit collision configuration, more detailed original neon-noir/cyberpunk-inspired street obstacles, and visual accents. The art pass remains native Godot geometry; it is a more detailed greybox and not final painted art or dynamic lighting.
 
 ## Stage 3 – Combat prototype
-- Melee and firearm interfaces.
-- Pistol shooting and reload.
-- Damage and hit feedback.
-- Initial weapon switching.
+- [x] Add a first pistol firing prototype using mouse aim and raycast hit detection.
+- [x] Add magazine ammunition, reserve ammunition, and R-key reload.
+- [x] Add a temporary shot tracer and a damageable test target with health feedback.
+- [ ] Validate pistol firing, collision blocking, reload, and target damage in Godot.
+- [ ] Define reusable melee and firearm interfaces.
+- [ ] Add melee combat.
+- [ ] Add initial weapon switching.
+
+The first combat implementation is a greybox prototype. Current damage, fire-rate, magazine, reserve-ammo, and reload values are temporary tuning defaults, not final balance. The test target is not an implemented zombie enemy.
 
 ## Stage 4 – Enemies
 - Walker AI.

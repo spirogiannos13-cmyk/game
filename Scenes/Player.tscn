@@ -40,3 +40,26 @@ color = Color(0.12, 0.14, 0.15, 1)
 position_smoothing_enabled = true
 position_smoothing_speed = 5.0
 enabled = true
+
+[node name="ShotRay" type="RayCast2D" parent="AimPivot"]
+target_position = Vector2(700, 0)
+collision_mask = 3
+enabled = true
+
+[node name="ShotTracer" type="Line2D" parent="AimPivot"]
+visible = false
+z_index = 5
+points = PackedVector2Array(0, 0, 700, 0)
+width = 2.0
+default_color = Color(1, 0.82, 0.48, 0.9)
+
+[node name="CombatHud" type="CanvasLayer" parent="."]
+
+[node name="AmmoLabel" type="Label" parent="CombatHud"]
+offset_left = 28.0
+offset_top = 26.0
+offset_right = 350.0
+offset_bottom = 62.0
+theme_override_colors/font_color = Color(0.94, 0.91, 0.82, 1)
+theme_override_font_sizes/font_size = 22
+text = "PISTOL   12 / 48"

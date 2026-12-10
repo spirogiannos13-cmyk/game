@@ -1,7 +1,8 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="PackedScene" path="res://Scenes/Player.tscn" id="1_player"]
 [ext_resource type="PackedScene" path="res://Scenes/CityBlock.tscn" id="2_city_block"]
+[ext_resource type="PackedScene" path="res://Scenes/TargetDummy.tscn" id="3_target"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_horizontal_wall"]
 size = Vector2(2440, 40)
@@ -46,3 +47,6 @@ position = Vector2(1220, 0)
 shape = SubResource("RectangleShape2D_vertical_wall")
 
 [node name="Player" parent="." instance=ExtResource("1_player")]
+
+[node name="TargetDummy" parent="." instance=ExtResource("3_target")]
+position = Vector2(300, -20)
