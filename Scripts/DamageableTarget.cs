@@ -38,7 +38,7 @@ public partial class DamageableTarget : StaticBody2D
             CollisionLayer = 0;
             CollisionMask = 0;
             SceneTreeTimer removeTimer = GetTree().CreateTimer(0.45);
-            removeTimer.Timeout += QueueFree;
+            removeTimer.Timeout += () => QueueFree();
         }
     }
 
