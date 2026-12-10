@@ -395,10 +395,15 @@ position = Vector2(-75, -24)
 color = Color(0.035, 0.11, 0.16, 1)
 polygon = PackedVector2Array(-72, -36, 72, -36, 72, 36, -72, 36)
 
-[node name="SouthWestSolarGrid" type="Polygon2D" parent="SouthWestBuilding"]
+[node name="SouthWestSolarGridHorizontal" type="Polygon2D" parent="SouthWestBuilding"]
 position = Vector2(-75, -24)
 color = Color(0.18, 0.42, 0.48, 1)
-polygon = PackedVector2Array(-68, -2, 68, -2, 68, 2, -68, 2, -2, -32, 2, -32, 2, 32, -2, 32)
+polygon = PackedVector2Array(-68, -2, 68, -2, 68, 2, -68, 2)
+
+[node name="SouthWestSolarGridVertical" type="Polygon2D" parent="SouthWestBuilding"]
+position = Vector2(-75, -24)
+color = Color(0.18, 0.42, 0.48, 1)
+polygon = PackedVector2Array(-2, -32, 2, -32, 2, 32, -2, 32)
 
 [node name="SouthWestGenerator" type="Polygon2D" parent="SouthWestBuilding"]
 position = Vector2(95, 43)
