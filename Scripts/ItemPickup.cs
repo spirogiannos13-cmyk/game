@@ -2,7 +2,7 @@ using Godot;
 
 public partial class ItemPickup : Node2D
 {
-    [Export] public ItemDefinition Definition { get; set; }
+    [Export] public ItemDefinition Definition { get; set; } = null!;
     [Export] public int Quantity { get; set; } = 1;
 
     public override void _Ready()
