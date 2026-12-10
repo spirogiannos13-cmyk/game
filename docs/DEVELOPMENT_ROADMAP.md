@@ -53,7 +53,7 @@ The first combat implementation is a greybox prototype. Current damage, fire-rat
 - [x] Add a controlled Walker spawner with initial enemies, timed reinforcements, spawn-distance checks, and an alive-enemy cap.
 - [ ] Improve navigation around other moving enemies.
 - [ ] Add animation and audio feedback.
-- [ ] Add Runner and Brute variants.
+- [x] Add a distinct Runner enemy variant with faster movement, lower health, and a separate visual silhouette.\n- [ ] Integrate Runner spawning into the dynamic spawner and tune enemy composition.\n- [ ] Add Brute variant.
 - [ ] Add boss encounter prototype.
 
 The first Walker is a greybox enemy. Its stats and the player's 100 HP are temporary test values. It now builds a coarse A* navigation grid from static world collision and refreshes its route as the player moves. Moving-enemy avoidance, dynamic obstacle updates, and final navigation tuning remain future work.
