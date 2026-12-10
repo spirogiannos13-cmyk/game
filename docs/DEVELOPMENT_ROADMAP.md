@@ -56,7 +56,8 @@ The first combat implementation is a greybox prototype. Current damage, fire-rat
 The first Walker is a greybox enemy. Its stats and the player's 100 HP are temporary test values. It now builds a coarse A* navigation grid from static world collision and refreshes its route as the player moves. Moving-enemy avoidance, dynamic obstacle updates, and final navigation tuning remain future work.
 
 ## Stage 5 – Survival and inventory
-- Health and stamina.
+- [x] Add a first stamina prototype with sprinting and recovery.
+- Health and stamina (full survival balancing and integration).
 - Item definitions and pickup.
 - Inventory UI and capacity rules.
 - Loot containers.
