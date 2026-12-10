@@ -24,8 +24,13 @@ public partial class PlayerController : CharacterBody2D
     private Label _healthLabel = null!;
     private Label _interactionLabel = null!;
     private Label _staminaLabel = null!;
+    private Label _levelLabel = null!;
+    private Label _experienceLabel = null!;
     private Node2D? _nearbyInteractable;
     private float _health;
+    private int _level = 1;
+    private int _experience;
+    private int _experienceToNextLevel = 100;
     private float _stamina;
     private float _staminaRecoveryTimer;
     private bool _isExhausted;
@@ -46,6 +51,8 @@ public partial class PlayerController : CharacterBody2D
         _healthLabel = GetNode<Label>("CombatHud/HealthLabel");
         _interactionLabel = GetNode<Label>("CombatHud/InteractionLabel");
         _staminaLabel = GetNode<Label>("CombatHud/StaminaLabel");
+        _levelLabel = GetNode<Label>("CombatHud/LevelLabel");
+        _experienceLabel = GetNode<Label>("CombatHud/ExperienceLabel");
         _ammoInMagazine = MagazineSize;
         _health = MaxHealth;
         _stamina = MaxStamina;
@@ -54,6 +61,7 @@ public partial class PlayerController : CharacterBody2D
         UpdateAmmoLabel();
         UpdateHealthLabel();
         UpdateStaminaLabel();
+        UpdateExperienceHud();
     }
 
     public override void _PhysicsProcess(double delta)
@@ -156,6 +164,37 @@ public partial class PlayerController : CharacterBody2D
             Velocity = Vector2.Zero;
             _healthLabel.Text = "PLAYER DOWN";
         }
+    }
+
+    public void AddExperience(int amount)
+    {
+        if (_isDead || amount <= 0)
+            return;
+
+        _experience += amount;
+        while (_experience >= _experienceToNextLevel)
+        {
+            _experience -= _experienceToNextLevel;
+            _level++;
+            _experienceToNextLevel = CalculateExperienceRequirement(_level);
+            _levelLabel.Text = $"LEVEL {_level}  -  LEVEL UP!";
+            _levelLabel.AddThemeColorOverride("font_color", new Color(1.0f, 0.78f, 0.35f, 1.0f));
+        }
+
+        UpdateExperienceHud();
+    }
+
+    private static int CalculateExperienceRequirement(int level)
+    {
+        return Mathf.RoundToInt(100.0f * Mathf.Pow(1.18f, level - 1));
+    }
+
+    private void UpdateExperienceHud()
+    {
+        if (_levelLabel.Text == "" || !_levelLabel.Text.Contains("LEVEL UP!"))
+            _levelLabel.Text = $"LEVEL {_level:00}";
+
+        _experienceLabel.Text = $"XP  {_experience:000} / {_experienceToNextLevel:000}";
     }
 
     public void AddReserveAmmo(int amount)
