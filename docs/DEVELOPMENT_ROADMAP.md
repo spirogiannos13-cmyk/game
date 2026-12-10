@@ -42,10 +42,17 @@ The first city-block implementation was merged in PR #3. This follow-up adds exp
 The first combat implementation is a greybox prototype. Current damage, fire-rate, magazine, reserve-ammo, and reload values are temporary tuning defaults, not final balance. The test target is not an implemented zombie enemy.
 
 ## Stage 4 – Enemies
-- Walker AI.
-- Detection, chase, attack, damage, and death.
-- Runner and Brute variants.
-- Boss encounter prototype.
+- [x] Add a first Walker enemy scene and C# controller.
+- [x] Add player detection, direct pursuit, close-range attacks, and attack cooldown.
+- [x] Add Walker health, pistol damage handling, hit flash, and defeat state.
+- [x] Add a temporary player health HUD and damage/downed state.
+- [ ] Validate pursuit, attack range/cooldown, player health, and Walker defeat in Godot.
+- [ ] Improve navigation around obstacles and other enemies.
+- [ ] Add animation and audio feedback.
+- [ ] Add Runner and Brute variants.
+- [ ] Add boss encounter prototype.
+
+The first Walker is a greybox enemy. Its stats and the player's 100 HP are temporary test values. It uses direct pursuit rather than navigation/pathfinding and is not final enemy behavior.
 
 ## Stage 5 – Survival and inventory
 - Health and stamina.
