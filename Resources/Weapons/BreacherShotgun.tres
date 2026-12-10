@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="WeaponDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Scripts/WeaponDefinition.cs" id="1_weapon"]
+
+[resource]
+script = ExtResource("1_weapon")
+WeaponId = "breacher_shotgun"
+DisplayName = "Breacher 12G"
+ModelName = "Pump-Action Breacher"
+Archetype = 2
+Rarity = 1
+Description = "A heavy pump-action shotgun with a long barrel, tubular magazine and reinforced stock. Devastating at close range, slow to cycle."
+Damage = 68.0
+FireInterval = 0.82
+MagazineSize = 6
+ReloadDuration = 2.1
+StartingReserveAmmo = 24
+SpreadDegrees = 8.5
+StaggerPower = 2.2
+CloseRangeDamageMultiplier = 1.65
+ModelSilhouette = PackedVector2Array(-17, -4, -5, -4, -5, -6, 37, -6, 39, -3, 39, 3, 36, 4, 9, 4, 9, 7, 3, 7, 3, 4, -12, 4, -12, 7, -17, 7)
+ModelColor = Color(0.34, 0.25, 0.17, 1)
+ModelScale = 1.0
