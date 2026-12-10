@@ -1,6 +1,7 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="PackedScene" path="res://Scenes/Player.tscn" id="1_player"]
+[ext_resource type="PackedScene" path="res://Scenes/CityBlock.tscn" id="2_city_block"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_horizontal_wall"]
 size = Vector2(2440, 40)
@@ -10,9 +11,7 @@ size = Vector2(40, 1640)
 
 [node name="Main" type="Node2D"]
 
-[node name="Ground" type="Polygon2D" parent="."]
-color = Color(0.13, 0.17, 0.18, 1)
-polygon = PackedVector2Array(-1200, -800, 1200, -800, 1200, 800, -1200, 800)
+[node name="CityBlock" parent="." instance=ExtResource("2_city_block")]
 
 [node name="TopWall" type="StaticBody2D" parent="."]
 position = Vector2(0, -820)
