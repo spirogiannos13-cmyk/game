@@ -47,7 +47,7 @@ public partial class PlayerController : CharacterBody2D
     public override void _Input(InputEvent @event)
     {
         if (@event is InputEventMouseButton mouseButton
-            && mouseButton.Pressed && !mouseButton.Echo
+            && mouseButton.Pressed
             && mouseButton.ButtonIndex == MouseButton.Left)
         {
             FirePistol();
@@ -125,8 +125,10 @@ public partial class PlayerController : CharacterBody2D
         UpdateAmmoLabel();
     }
 
-    private void UpdateAmmoLabel(string? status = null)
+    private void UpdateAmmoLabel(string status = "")
     {
-        _ammoLabel.Text = status ?? $"PISTOL   {_ammoInMagazine:00} / {_reserveAmmo:00}";
+        _ammoLabel.Text = string.IsNullOrEmpty(status)
+            ? $"PISTOL   {_ammoInMagazine:00} / {_reserveAmmo:00}"
+            : status;
     }
 }
