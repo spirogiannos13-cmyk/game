@@ -1,4 +1,6 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://Scripts/AmmoCache.cs" id="1_ammo_cache"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_building"]
 size = Vector2(480, 300)
@@ -565,3 +567,35 @@ polygon = PackedVector2Array(-7, -48, 7, -48, 7, 48, -7, 48)
 position = Vector2(-245, 92)
 color = Color(0.58, 0.60, 0.59, 0.72)
 polygon = PackedVector2Array(-7, -48, 7, -48, 7, 48, -7, 48)
+
+[node name="AmmoCache" type="Node2D" parent="."]
+position = Vector2(620, 350)
+script = ExtResource("1_ammo_cache")
+
+[node name="Shadow" type="Polygon2D" parent="AmmoCache"]
+position = Vector2(4, 6)
+color = Color(0.015, 0.02, 0.025, 0.55)
+polygon = PackedVector2Array(-25, -17, 25, -17, 25, 17, -25, 17)
+
+[node name="Crate" type="Polygon2D" parent="AmmoCache"]
+color = Color(0.30, 0.24, 0.16, 1)
+polygon = PackedVector2Array(-24, -16, 24, -16, 24, 16, -24, 16)
+
+[node name="Lid" type="Polygon2D" parent="AmmoCache"]
+position = Vector2(0, -9)
+color = Color(0.46, 0.36, 0.22, 1)
+polygon = PackedVector2Array(-24, -7, 24, -7, 24, 7, -24, 7)
+
+[node name="Marking" type="Polygon2D" parent="AmmoCache"]
+color = Color(0.05, 0.78, 0.70, 1)
+polygon = PackedVector2Array(-3, -15, 3, -15, 3, 15, -3, 15)
+
+[node name="StatusLabel" type="Label" parent="AmmoCache"]
+offset_left = -35.0
+offset_top = -42.0
+offset_right = 35.0
+offset_bottom = -24.0
+theme_override_colors/font_color = Color(0.85, 0.93, 0.83, 1)
+theme_override_font_sizes/font_size = 11
+text = "SUPPLIES"
+horizontal_alignment = 1

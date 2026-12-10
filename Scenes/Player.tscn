@@ -72,3 +72,13 @@ offset_bottom = 90.0
 theme_override_colors/font_color = Color(0.94, 0.91, 0.82, 1)
 theme_override_font_sizes/font_size = 22
 text = "PISTOL   12 / 48"
+
+[node name="InteractionLabel" type="Label" parent="CombatHud"]
+visible = false
+offset_left = 28.0
+offset_top = 94.0
+offset_right = 430.0
+offset_bottom = 122.0
+theme_override_colors/font_color = Color(0.35, 0.92, 0.82, 1)
+theme_override_font_sizes/font_size = 18
+text = "E  -  SEARCH SUPPLY CACHE"
