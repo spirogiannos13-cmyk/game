@@ -82,3 +82,12 @@ offset_bottom = 122.0
 theme_override_colors/font_color = Color(0.35, 0.92, 0.82, 1)
 theme_override_font_sizes/font_size = 18
 text = "E  -  SEARCH SUPPLY CACHE"
+
+[node name="StaminaLabel" type="Label" parent="CombatHud"]
+offset_left = 28.0
+offset_top = 126.0
+offset_right = 370.0
+offset_bottom = 154.0
+theme_override_colors/font_color = Color(0.35, 0.92, 0.82, 1)
+theme_override_font_sizes/font_size = 20
+text = "STAMINA   100 / 100"
