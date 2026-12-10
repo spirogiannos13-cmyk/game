@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="WeaponDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Scripts/WeaponDefinition.cs" id="1_weapon"]
+
+[resource]
+script = ExtResource("1_weapon")
+WeaponId = "viper_smg"
+DisplayName = "Viper SMG"
+ModelName = "Viper Compact Receiver"
+Archetype = 1
+Rarity = 2
+Description = "A compact, controllable submachine gun with a folding stock and a top-mounted optic. Its low recoil favors accurate bursts."
+Damage = 17.0
+FireInterval = 0.095
+MagazineSize = 30
+ReloadDuration = 1.65
+StartingReserveAmmo = 90
+SpreadDegrees = 2.4
+StaggerPower = 0.75
+CloseRangeDamageMultiplier = 1.15
+ModelSilhouette = PackedVector2Array(-12, -3, -4, -3, -4, -6, 8, -6, 10, -3, 29, -3, 29, 0, 21, 0, 21, 3, 12, 3, 12, 6, 7, 6, 7, 3, -3, 3, -3, 7, -9, 7, -9, 3, -12, 3)
+ModelColor = Color(0.24, 0.29, 0.31, 1)
+ModelScale = 1.0
