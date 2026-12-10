@@ -2,20 +2,33 @@ using Godot;
 
 public partial class ZombieWalker : CharacterBody2D
 {
+    private const float GridCellSize = 40.0f;
+    private const float GridObstaclePadding = 20.0f;
+    private const int GridWidth = 60;
+    private const int GridHeight = 40;
+    private static readonly Vector2 GridOrigin = new(-1200.0f, -800.0f);
+    private static AStarGrid2D? _navigationGrid;
+    private static bool _navigationGridReady;
+
     [Export] public float MaxHealth { get; set; } = 100.0f;
     [Export] public float MoveSpeed { get; set; } = 72.0f;
     [Export] public float DetectionRange { get; set; } = 620.0f;
     [Export] public float AttackRange { get; set; } = 34.0f;
     [Export] public float AttackDamage { get; set; } = 10.0f;
     [Export] public float AttackCooldown { get; set; } = 1.1f;
+    [Export] public float PathRefreshInterval { get; set; } = 0.35f;
 
     private PlayerController _player = null!;
     private Node2D _visuals = null!;
     private Polygon2D _body = null!;
     private Label _healthLabel = null!;
     private float _health;
+    private float _pathRefreshTimer;
     private ulong _nextAttackTime;
     private bool _isDead;
+    private Vector2[] _path = System.Array.Empty<Vector2>();
+    private int _pathIndex;
+    private Vector2I _lastGoalCell = new(-1, -1);
 
     public override void _Ready()
     {
@@ -50,6 +63,7 @@ public partial class ZombieWalker : CharacterBody2D
         if (distance > DetectionRange)
         {
             Velocity = Vector2.Zero;
+            _path = System.Array.Empty<Vector2>();
             MoveAndSlide();
             return;
         }
@@ -64,7 +78,11 @@ public partial class ZombieWalker : CharacterBody2D
         }
         else
         {
-            Velocity = toPlayer.Normalized() * MoveSpeed;
+            Vector2 waypoint = GetNextWaypoint(_player.GlobalPosition, (float)delta);
+            Vector2 direction = waypoint - GlobalPosition;
+            Velocity = direction.LengthSquared() > 4.0f
+                ? direction.Normalized() * MoveSpeed
+                : Vector2.Zero;
         }
 
         MoveAndSlide();
@@ -100,6 +118,135 @@ public partial class ZombieWalker : CharacterBody2D
                     QueueFree();
             };
         }
+    }
+
+    private Vector2 GetNextWaypoint(Vector2 target, float delta)
+    {
+        EnsureNavigationGrid();
+
+        if (!_navigationGridReady || _navigationGrid == null)
+            return target;
+
+        _pathRefreshTimer -= delta;
+        Vector2I goalCell = WorldToCell(target);
+
+        if (_path.Length == 0 || _pathRefreshTimer <= 0.0f || goalCell != _lastGoalCell)
+        {
+            _path = BuildPath(GlobalPosition, target);
+            _pathIndex = _path.Length > 1 ? 1 : 0;
+            _lastGoalCell = goalCell;
+            _pathRefreshTimer = PathRefreshInterval;
+        }
+
+        while (_pathIndex < _path.Length - 1 &&
+               GlobalPosition.DistanceTo(_path[_pathIndex]) < 18.0f)
+        {
+            _pathIndex++;
+        }
+
+        return _path.Length > 0 ? _path[_pathIndex] : GlobalPosition;
+    }
+
+    private static void EnsureNavigationGrid()
+    {
+        if (_navigationGridReady)
+            return;
+
+        _navigationGridReady = true;
+        AStarGrid2D grid = new()
+        {
+            Region = new Rect2I(0, 0, GridWidth, GridHeight),
+            CellSize = new Vector2(GridCellSize, GridCellSize),
+            Offset = GridOrigin,
+            DiagonalMode = AStarGrid2D.DiagonalModeEnum.OnlyIfNoObstacles
+        };
+        grid.Update();
+
+        CircleShape2D clearanceShape = new() { Radius = GridObstaclePadding };
+        PhysicsShapeQueryParameters2D query = new()
+        {
+            Shape = clearanceShape,
+            CollisionMask = 1,
+            CollideWithAreas = false
+        };
+
+        // Build once from the static world collision on layer 1.
+        World2D? world = Engine.GetMainLoop() is SceneTree tree
+            ? tree.CurrentScene?.GetWorld2D()
+            : null;
+
+        if (world == null)
+        {
+            _navigationGrid = grid;
+            return;
+        }
+
+        PhysicsDirectSpaceState2D spaceState = world.DirectSpaceState;
+        for (int y = 0; y < GridHeight; y++)
+        {
+            for (int x = 0; x < GridWidth; x++)
+            {
+                Vector2I cell = new(x, y);
+                query.Transform = new Transform2D(0.0f, CellToWorld(cell));
+                if (spaceState.IntersectShape(query, 1).Count > 0)
+                    grid.SetPointSolid(cell, true);
+            }
+        }
+
+        _navigationGrid = grid;
+    }
+
+    private static Vector2[] BuildPath(Vector2 from, Vector2 to)
+    {
+        if (_navigationGrid == null)
+            return System.Array.Empty<Vector2>();
+
+        Vector2I startCell = FindNearestWalkableCell(WorldToCell(from));
+        Vector2I goalCell = FindNearestWalkableCell(WorldToCell(to));
+
+        if (startCell.X < 0 || goalCell.X < 0)
+            return System.Array.Empty<Vector2>();
+
+        return _navigationGrid.GetPointPath(startCell, goalCell);
+    }
+
+    private static Vector2I FindNearestWalkableCell(Vector2I origin)
+    {
+        if (_navigationGrid == null)
+            return new Vector2I(-1, -1);
+
+        if (_navigationGrid.IsInBoundsv(origin) && !_navigationGrid.IsPointSolid(origin))
+            return origin;
+
+        for (int radius = 1; radius <= 4; radius++)
+        {
+            for (int y = -radius; y <= radius; y++)
+            {
+                for (int x = -radius; x <= radius; x++)
+                {
+                    if (Mathf.Abs(x) != radius && Mathf.Abs(y) != radius)
+                        continue;
+
+                    Vector2I candidate = origin + new Vector2I(x, y);
+                    if (_navigationGrid.IsInBoundsv(candidate) && !_navigationGrid.IsPointSolid(candidate))
+                        return candidate;
+                }
+            }
+        }
+
+        return new Vector2I(-1, -1);
+    }
+
+    private static Vector2I WorldToCell(Vector2 position)
+    {
+        return new Vector2I(
+            Mathf.Clamp((int)Mathf.Floor((position.X - GridOrigin.X) / GridCellSize), 0, GridWidth - 1),
+            Mathf.Clamp((int)Mathf.Floor((position.Y - GridOrigin.Y) / GridCellSize), 0, GridHeight - 1));
+    }
+
+    private static Vector2 CellToWorld(Vector2I cell)
+    {
+        return GridOrigin + new Vector2((cell.X + 0.5f) * GridCellSize, (cell.Y + 0.5f) * GridCellSize);
     }
 
     private void TryAttack()
