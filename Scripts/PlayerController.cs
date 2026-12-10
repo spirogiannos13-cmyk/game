@@ -24,6 +24,8 @@ public partial class PlayerController : CharacterBody2D
     private Label _healthLabel = null!;
     private Label _interactionLabel = null!;
     private Label _staminaLabel = null!;
+    private Label _itemLabel = null!;
+    private readonly Dictionary<string, int> _inventoryItems = new();
     private Node2D? _nearbyInteractable;
     private float _health;
     private float _stamina;
@@ -46,6 +48,8 @@ public partial class PlayerController : CharacterBody2D
         _healthLabel = GetNode<Label>("CombatHud/HealthLabel");
         _interactionLabel = GetNode<Label>("CombatHud/InteractionLabel");
         _staminaLabel = GetNode<Label>("CombatHud/StaminaLabel");
+        _itemLabel = GetNode<Label>("CombatHud/ItemLabel");
+        UpdateItemLabel();
         _ammoInMagazine = MagazineSize;
         _health = MaxHealth;
         _stamina = MaxStamina;
@@ -167,6 +171,34 @@ public partial class PlayerController : CharacterBody2D
         UpdateAmmoLabel();
     }
 
+    public void AddItem(string itemId, string displayName, int quantity)
+    {
+        if (_isDead || string.IsNullOrWhiteSpace(itemId) || quantity <= 0)
+            return;
+
+        _inventoryItems.TryGetValue(itemId, out int currentQuantity);
+        _inventoryItems[itemId] = currentQuantity + quantity;
+        _itemLabel.Text = $"PICKED UP  {displayName}  x{quantity}  |  {GetTotalItemCount()} ITEMS";
+    }
+
+    public int GetItemCount(string itemId)
+    {
+        return _inventoryItems.TryGetValue(itemId, out int quantity) ? quantity : 0;
+    }
+
+    private int GetTotalItemCount()
+    {
+        int total = 0;
+        foreach (int quantity in _inventoryItems.Values)
+            total += quantity;
+        return total;
+    }
+
+    private void UpdateItemLabel()
+    {
+        _itemLabel.Text = "ITEMS  0";
+    }
+
     private void UpdateNearbyInteractable()
     {
         _nearbyInteractable = null;
@@ -186,7 +218,11 @@ public partial class PlayerController : CharacterBody2D
         }
 
         _interactionLabel.Visible = _nearbyInteractable != null;
-        _interactionLabel.Text = _nearbyInteractable != null ? "E  -  SEARCH SUPPLY CACHE" : "";
+        _interactionLabel.Text = _nearbyInteractable == null
+            ? ""
+            : _nearbyInteractable.HasMethod("GetPrompt")
+                ? _nearbyInteractable.Call("GetPrompt").AsString()
+                : "E  -  SEARCH SUPPLY CACHE";
     }
 
     private void InteractWithNearbyObject()
