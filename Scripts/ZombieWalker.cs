@@ -7,7 +7,7 @@ public partial class ZombieWalker : CharacterBody2D
     private const int GridWidth = 60;
     private const int GridHeight = 40;
     private static readonly Vector2 GridOrigin = new(-1200.0f, -800.0f);
-    private AStarGrid2D? _navigationGrid;
+    private AStarGrid2D _navigationGrid = null!;
     private bool _navigationGridReady;
 
     [Export] public float MaxHealth { get; set; } = 100.0f;
