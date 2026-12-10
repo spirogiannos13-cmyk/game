@@ -147,7 +147,7 @@ public partial class ZombieWalker : CharacterBody2D
         return _path.Length > 0 ? _path[_pathIndex] : GlobalPosition;
     }
 
-    private static void EnsureNavigationGrid()
+    private void EnsureNavigationGrid()
     {
         if (_navigationGridReady)
             return;
@@ -171,15 +171,7 @@ public partial class ZombieWalker : CharacterBody2D
         };
 
         // Build once from the static world collision on layer 1.
-        World2D? world = Engine.GetMainLoop() is SceneTree tree
-            ? tree.CurrentScene?.GetWorld2D()
-            : null;
-
-        if (world == null)
-        {
-            _navigationGrid = grid;
-            return;
-        }
+        World2D world = GetViewport().GetWorld2D();
 
         PhysicsDirectSpaceState2D spaceState = world.DirectSpaceState;
         for (int y = 0; y < GridHeight; y++)
