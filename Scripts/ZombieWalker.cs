@@ -17,6 +17,7 @@ public partial class ZombieWalker : CharacterBody2D
     [Export] public float AttackDamage { get; set; } = 10.0f;
     [Export] public float AttackCooldown { get; set; } = 1.1f;
     [Export] public float PathRefreshInterval { get; set; } = 0.35f;
+    [Export] public int ExperienceReward { get; set; } = 35;
 
     private PlayerController _player = null!;
     private Node2D _visuals = null!;
@@ -108,6 +109,8 @@ public partial class ZombieWalker : CharacterBody2D
         {
             _isDead = true;
             Velocity = Vector2.Zero;
+            if (_player != null && GodotObject.IsInstanceValid(_player))
+                _player.AddExperience(ExperienceReward);
             CollisionLayer = 0;
             CollisionMask = 0;
             _healthLabel.Text = "WALKER DOWN";
