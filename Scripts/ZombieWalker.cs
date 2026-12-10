@@ -33,6 +33,7 @@ public partial class ZombieWalker : CharacterBody2D
 
     public override void _Ready()
     {
+        AddToGroup("enemies");
         _health = MaxHealth;
         _visuals = GetNode<Node2D>("Visuals");
         _body = GetNode<Polygon2D>("Visuals/Body");
