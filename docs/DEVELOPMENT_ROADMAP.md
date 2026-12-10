@@ -23,7 +23,7 @@ This roadmap describes the intended sequence for Last Night – Survival. Each s
 - [x] Add a small number of abandoned-city props with collision.
 - [x] Set explicit top-down collision layers and floating movement mode.
 - [x] Add cyberpunk-inspired street barricades and industrial props.
-- [x] Replace building collision shapes with explicit convex collision polygons and verify player/world masks.
+- [x] Configure dedicated convex building collision polygons and matching player/world collision layers.
 - [x] Add differentiated rooftop silhouettes, skylights, HVAC equipment, signage, worn road markings, and street surface detail.
 - [ ] Add interactable objects.
 - [ ] Add district transition and map boundaries.
