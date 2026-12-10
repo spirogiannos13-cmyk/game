@@ -302,7 +302,7 @@ Save format, number of save slots, autosave checkpoints, and corruption recovery
 ### Confirmed
 - Godot 4 .NET.
 - C#.
-- Microsoft Visual Studio.
+- Visual Studio Code with C# tooling.
 - Windows PC as initial target.
 - GitHub repository: spirogiannos13-cmyk/game.
 - Feature branches and Pull Requests targeting main.
@@ -359,7 +359,7 @@ The following must be decided during the relevant development phase rather than 
 - Death penalties and checkpoint behavior.
 - Save slots and autosave rules.
 - Final art and audio sourcing pipeline.
-- Exact Godot/.NET/Visual Studio version combination.
+
 
 ---
 
