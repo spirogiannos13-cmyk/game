@@ -7,22 +7,24 @@ This roadmap describes the intended sequence for Last Night – Survival. Each s
 - [x] Add project README, GDD, roadmap, and ignore rules.
 - [x] Confirm Godot 4.7.2 .NET and the .NET 8 (net8.0) target framework.
 - [x] Add the minimal Godot .NET project scaffold.
-- [ ] Verify the project opens and builds in the agreed VS Code setup.
+- [x] Verify the project opens and builds in the local Godot 4.7.2 .NET setup.
 
 ## Stage 1 – Player prototype
 - [x] Add WASD movement and mouse-directed facing.
 - [x] Add a smoothed camera follow.
 - [x] Add player collision and a bounded test arena.
-- [ ] Add animation placeholders.
-- [ ] Validate the prototype locally after PR merge.
-
-The implementation is submitted in PR #2; the checked items describe what the PR adds and remain subject to local smoke testing.
+- [x] Validate movement, aiming, and camera follow locally.
+- [x] Improve the placeholder survivor silhouette for top-down readability.
 
 ## Stage 2 – World prototype
-- Tile/world rendering approach.
-- First playable city block.
-- Interactable objects.
-- District transition and map boundaries.
+- [x] Add a first bounded urban street-block scene.
+- [x] Add road, sidewalks, curbs, and basic road markings.
+- [x] Add simple building footprints and collision.
+- [x] Add a small number of abandoned-city props with collision.
+- [ ] Add interactable objects.
+- [ ] Add district transition and map boundaries.
+
+The first city-block implementation is submitted in PR #3 for local validation after review and merge. Its visuals are intentionally made from simple Godot polygons and shapes; final art assets, lighting, and animation are not part of this milestone.
 
 ## Stage 3 – Combat prototype
 - Melee and firearm interfaces.
