@@ -10,6 +10,7 @@ public partial class PlayerController : CharacterBody2D
     [Export] public float ShotInterval { get; set; } = 0.28f;
     [Export] public float ReloadDuration { get; set; } = 1.25f;
     [Export] public float MaxHealth { get; set; } = 100.0f;
+    [Export] public float MaxShield { get; set; } = 0.0f;
     [Export] public float MaxStamina { get; set; } = 100.0f;
     [Export] public float SprintSpeedMultiplier { get; set; } = 1.45f;
     [Export] public float StaminaDrainPerSecond { get; set; } = 28.0f;
@@ -23,6 +24,7 @@ public partial class PlayerController : CharacterBody2D
     private Line2D _shotTracer = null!;
     private Label _ammoLabel = null!;
     private Label _healthLabel = null!;
+    private Label _shieldLabel = null!;
     private Label _interactionLabel = null!;
     private Label _staminaLabel = null!;
     private Label _itemLabel = null!;
@@ -31,6 +33,7 @@ public partial class PlayerController : CharacterBody2D
     private readonly Dictionary<string, int> _inventoryItems = new();
     private Node2D? _nearbyInteractable;
     private float _health;
+    private float _shield;
     private int _level = 1;
     private int _experience;
     private int _experienceToNextLevel = 100;
@@ -59,6 +62,7 @@ public partial class PlayerController : CharacterBody2D
         _shotTracer = GetNode<Line2D>("AimPivot/ShotTracer");
         _ammoLabel = GetNode<Label>("CombatHud/AmmoLabel");
         _healthLabel = GetNode<Label>("CombatHud/HealthLabel");
+        _shieldLabel = GetNode<Label>("CombatHud/ShieldLabel");
         _interactionLabel = GetNode<Label>("CombatHud/InteractionLabel");
         _staminaLabel = GetNode<Label>("CombatHud/StaminaLabel");
         _itemLabel = GetNode<Label>("CombatHud/ItemLabel");
@@ -69,11 +73,13 @@ public partial class PlayerController : CharacterBody2D
         UpdateItemLabel();
         _ammoInMagazine = MagazineSize;
         _health = MaxHealth;
+        _shield = MaxShield;
         _stamina = MaxStamina;
         _shotRay.Enabled = true;
         _shotRay.AddException(this);
         UpdateAmmoLabel();
         UpdateHealthLabel();
+        UpdateShieldLabel();
         UpdateStaminaLabel();
         UpdateExperienceHud();
     }
@@ -167,9 +173,22 @@ public partial class PlayerController : CharacterBody2D
         if (_isDead || damage <= 0.0f)
             return;
 
-        _health = Mathf.Max(0.0f, _health - damage);
+        float remainingDamage = damage;
+        if (_shield > 0.0f)
+        {
+            float absorbedDamage = Mathf.Min(_shield, remainingDamage);
+            _shield -= absorbedDamage;
+            remainingDamage -= absorbedDamage;
+            UpdateShieldLabel();
+        }
+
+        if (remainingDamage > 0.0f)
+        {
+            _health = Mathf.Max(0.0f, _health - remainingDamage);
+            UpdateHealthLabel();
+        }
+
         _aimPivot.Modulate = new Color(1.0f, 0.48f, 0.42f, 1.0f);
-        UpdateHealthLabel();
 
         SceneTreeTimer flashTimer = GetTree().CreateTimer(0.12);
         flashTimer.Timeout += () =>
@@ -211,6 +230,7 @@ public partial class PlayerController : CharacterBody2D
     private static readonly UpgradeOption[] AvailableUpgrades =
     {
         new("health", "FIELD MEDIC", "+20 maximum health and restore 20 health."),
+        new("shield", "REINFORCED ARMOR", "+15 maximum shield and restore 15 shield."),
         new("stamina", "ENDURANCE TRAINING", "+25 maximum stamina and restore 25 stamina."),
         new("mobility", "LIGHT FOOTWORK", "+8% movement speed."),
         new("damage", "HARDENED AMMO", "+10% pistol damage."),
@@ -367,6 +387,7 @@ public partial class PlayerController : CharacterBody2D
         _isUpgradeSelectionActive = false;
         GetTree().Paused = false;
         UpdateHealthLabel();
+        UpdateShieldLabel();
         UpdateStaminaLabel();
         UpdateAmmoLabel();
     }
@@ -384,6 +405,11 @@ public partial class PlayerController : CharacterBody2D
                 MaxStamina += 25.0f;
                 _stamina = Mathf.Min(MaxStamina, _stamina + 25.0f);
                 UpdateStaminaLabel();
+                break;
+            case "shield":
+                MaxShield += 15.0f;
+                _shield = Mathf.Min(MaxShield, _shield + 15.0f);
+                UpdateShieldLabel();
                 break;
             case "mobility":
                 MoveSpeed *= 1.08f;
@@ -569,6 +595,14 @@ public partial class PlayerController : CharacterBody2D
     private void UpdateHealthLabel()
     {
         _healthLabel.Text = $"HEALTH   {Mathf.CeilToInt(_health):000} / {Mathf.CeilToInt(MaxHealth):000}";
+    }
+
+    private void UpdateShieldLabel()
+    {
+        _shieldLabel.Text = $"SHIELD   {Mathf.CeilToInt(_shield):000} / {Mathf.CeilToInt(MaxShield):000}";
+        _shieldLabel.AddThemeColorOverride("font_color", _shield > 0.0f
+            ? new Color(0.35f, 0.78f, 1.0f, 1.0f)
+            : new Color(0.62f, 0.68f, 0.68f, 1.0f));
     }
 
     private void UpdateAmmoLabel(string status = "")
